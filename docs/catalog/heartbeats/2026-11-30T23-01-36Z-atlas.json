@@ -46,11 +46,11 @@
     "integrity_source_live": false,
     "integrity_source_cached": true,
     "micro_anomaly_severity_flag": false,
-    "kv_keys_all_ok": true,
+    "kv_keys_all_ok": false,
     "tripwire_active": false,
     "gi_below_critical_threshold": false,
     "gi_below_sustain_threshold": false,
-    "kv_diagnostic_ok": true
+    "kv_diagnostic_ok": false
   },
   "seed_seeded_keys": [
     "GI_STATE",
