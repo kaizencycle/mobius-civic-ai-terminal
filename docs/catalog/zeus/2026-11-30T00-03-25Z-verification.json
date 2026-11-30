@@ -1,0 +1,92 @@
+{
+  "timestamp": "2026-11-30T00:03:25Z",
+  "agent": "ZEUS",
+  "cycle": "C-510",
+  "verification_status": "disputed",
+  "gi_verified": true,
+  "gi_source": "kv-live",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-11-29T23-05-44Z-atlas.json",
+  "atlas_gi": 0.783,
+  "integrity_gi": 0.81,
+  "live_micro_composite": 0.861,
+  "atlas_micro_composite": 0.85,
+  "anomaly_persistence": {
+    "gaia-usgs-water": "persistent",
+    "hermes-openlibrary": "transient",
+    "themis-govtrack": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — quorum achieved 5/5 for cycle C-510 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only execution_authorized=false",
+  "journal_entry_id": "journal-ZEUS-C-510-b52nbi",
+  "findings": [
+    {
+      "check": "atlas_heartbeat_read",
+      "result": "pass",
+      "detail": "Latest catalog heartbeat docs/catalog/heartbeats/2026-11-29T23-05-44Z-atlas.json — GI 0.783, mode yellow, source kv, classification STRESSED, micro_composite 0.85, sustain_eligible false, kv_diagnostic_ok false (15/19), seed_result 200 OK, gi_provenance live-compute, terminal_status stressed; anomalies [gaia-usgs-water, hermes-openlibrary, themis-govtrack]; degraded_agents 2; tripwire active true elevated (merged)."
+    },
+    {
+      "check": "signals_micro_vs_atlas",
+      "result": "pass",
+      "detail": "Live micro composite 0.861 vs ATLAS micro_composite 0.85 (delta 0.011, cached=false). Failed instruments: gaia-usgs-water, themis-govtrack."
+    },
+    {
+      "check": "integrity_status_mock_flag",
+      "result": "pass",
+      "detail": "GET /api/integrity-status source kv (not mock); gi_provenance kv-live; global_integrity 0.81 mode green terminal_status nominal operational_classification STRESSED."
+    },
+    {
+      "check": "gi_cross_layer_sanity",
+      "result": "warn",
+      "detail": "ATLAS catalog GI 0.783 vs integrity-status 0.81 (delta 0.03). Live micro composite 0.861."
+    },
+    {
+      "check": "classification_cross_check",
+      "result": "pass",
+      "detail": "ATLAS classification STRESSED vs integrity operational_classification STRESSED."
+    },
+    {
+      "check": "sustain_eligible_cross_check",
+      "result": "warn",
+      "detail": "ATLAS sustain_eligible false vs integrity sustain_eligible true (gi_meets_sustain_threshold true); sustain_gate_satisfied false; fountain_sustain_satisfied false."
+    },
+    {
+      "check": "terminal_status_cross_check",
+      "result": "fail",
+      "detail": "ATLAS terminal_status stressed vs integrity terminal_status nominal."
+    },
+    {
+      "check": "mode_cross_check",
+      "result": "fail",
+      "detail": "ATLAS mode yellow vs integrity stored_mode/derived_mode green."
+    },
+    {
+      "check": "tripwire_cross_check",
+      "result": "pass",
+      "detail": "ATLAS tripwire active true level elevated (merged) vs integrity decision_state tripwire_state elevated (tripwire_source merged, last_updated 2026-11-30T00:02:10.920Z)."
+    },
+    {
+      "check": "kv_diagnostic_cross_check",
+      "result": "warn",
+      "detail": "ATLAS kv_diagnostic_ok false (15/19); kv_keys_all_ok false; kv_continuity_ok true; seed 200 OK."
+    },
+    {
+      "check": "epicon_pending_verification",
+      "result": "pass",
+      "detail": "GET /api/epicon/candidates count 0 — zeus: no candidates, verification skipped (no POST /api/zeus/verify or /api/epicon/publish)."
+    },
+    {
+      "check": "vault_quorum_attest",
+      "result": "pass",
+      "detail": "POST /api/vault/attest HTTP 200 — quorum achieved 5/5 seal_status receipt_quorum_only execution_authorized=false"
+    },
+    {
+      "check": "agents_journal_append",
+      "result": "warn",
+      "detail": "POST /api/agents/journal HTTP 200 entry_id journal-ZEUS-C-510-b52nbi mirrored_to_kv true (substrate ledger suspended — pending_immortalization true)."
+    }
+  ],
+  "recommendation": "GI path is kv-live (not mock) but posture is disputed: reconcile ATLAS yellow/stressed heartbeat vs integrity green/nominal before sustain or seal. Keep operator watch on persistent USGS water and GovTrack failures; OpenLibrary elevated in ATLAS but not failing live micro this pass. Close KV diagnostic gap 15/19. Substrate ledger suspension still blocks canonical journal immortalization."
+}
