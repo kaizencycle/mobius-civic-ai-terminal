@@ -44,11 +44,11 @@
   },
   "seed_attempted": true,
   "seed_result": "200 OK",
-  "sustain_eligible": true,
+  "sustain_eligible": false,
   "classification": "STRESSED",
   "micro_composite": 0.866,
   "degraded_agents": 0,
-  "terminal_status": "nominal",
+  "terminal_status": "stressed",
   "flags": {
     "integrity_source_mock": false,
     "integrity_source_kv": true,
