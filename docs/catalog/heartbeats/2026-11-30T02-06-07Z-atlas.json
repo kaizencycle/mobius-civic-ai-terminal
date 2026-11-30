@@ -58,7 +58,7 @@
     "integrity_source_kv": true,
     "integrity_source_live": false,
     "micro_anomaly_severity_flag": true,
-    "kv_keys_all_ok": true,
+    "kv_keys_all_ok": false,
     "tripwire_active": true,
     "gi_below_critical_threshold": false,
     "gi_below_sustain_threshold": false
