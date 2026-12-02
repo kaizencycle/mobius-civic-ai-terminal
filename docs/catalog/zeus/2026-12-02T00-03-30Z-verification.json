@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-12-02T00:03:30Z",
+  "agent": "ZEUS",
+  "cycle": "C-512",
+  "verification_status": "confirmed",
+  "gi_verified": true,
+  "gi_source": "kv-live",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-02T00-02-27Z-atlas.json",
+  "atlas_gi": 0.92,
+  "integrity_gi": 0.92,
+  "live_micro_composite": 0.791,
+  "atlas_micro_composite": 0.791,
+  "anomaly_persistence": {
+    "gaia-nasa-eonet": "persistent",
+    "gaia-usgs-water": "persistent",
+    "hermes-arxiv": "persistent",
+    "hermes-hn-algolia": "persistent",
+    "themis-govtrack": "persistent",
+    "aurea-coingecko": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — quorum achieved 5/5 for cycle C-512 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only execution_authorized=false",
+  "journal_entry_id": "journal-ZEUS-C-512-hrmrli",
+  "findings": [
+    {
+      "check": "atlas_heartbeat_read",
+      "result": "pass",
+      "detail": "Latest catalog heartbeat docs/catalog/heartbeats/2026-12-02T00-02-27Z-atlas.json — GI 0.92, mode green, source kv, classification STRESSED, micro_composite 0.791, sustain_eligible false, seed_result 200 OK, terminal_status nominal; six elevated instrument anomalies aligned with live micro failures; kv_diagnostic_ok false (diagnostic_present 18/19); tripwire unknown."
+    },
+    {
+      "check": "signals_micro_vs_atlas",
+      "result": "pass",
+      "detail": "Live micro composite 0.791 vs ATLAS micro_composite 0.791 (delta 0.000, cached=false). failedInstruments: gaia-nasa-eonet, gaia-usgs-water, hermes-arxiv, hermes-hn-algolia, themis-govtrack, aurea-coingecko."
+    },
+    {
+      "check": "integrity_status_mock_flag",
+      "result": "pass",
+      "detail": "GET /api/integrity-status source kv (not mock); gi_provenance kv-live; global_integrity 0.92 mode green terminal_status nominal."
+    },
+    {
+      "check": "gi_cross_layer_sanity",
+      "result": "pass",
+      "detail": "ATLAS catalog GI 0.92 matches integrity-status 0.92. Live micro GI 0.791 reflects instrument-error composite below KV GI layer — expected STRESSED posture with six lane failures."
+    },
+    {
+      "check": "classification_cross_check",
+      "result": "pass",
+      "detail": "ATLAS classification STRESSED vs integrity operational_classification STRESSED; both terminal_status nominal."
+    },
+    {
+      "check": "sustain_eligible_cross_check",
+      "result": "warn",
+      "detail": "ATLAS sustain_eligible false vs integrity sustain_gate_satisfied false; integrity decision_state sustain_eligible true (instant_gi_threshold semantics)."
+    },
+    {
+      "check": "terminal_status_cross_check",
+      "result": "pass",
+      "detail": "ATLAS terminal_status nominal vs integrity terminal_status nominal."
+    },
+    {
+      "check": "mode_cross_check",
+      "result": "pass",
+      "detail": "ATLAS mode green vs integrity derived_mode green gi_provenance kv-live."
+    },
+    {
+      "check": "micro_decision_vs_integrity_posture",
+      "result": "pass",
+      "detail": "Live micro composite 0.791 with 6 instrument errors; integrity GI 0.92 green operational STRESSED with degraded true and mutation forbidden."
+    },
+    {
+      "check": "anomaly_persistence",
+      "result": "warn",
+      "detail": "All six ATLAS elevated sources match persistent live micro failures (NASA EONET, USGS water, ArXiv, HN Algolia, GovTrack, CoinGecko)."
+    },
+    {
+      "check": "tripwire_cross_check",
+      "result": "pass",
+      "detail": "ATLAS tripwire_state unknown vs integrity tripwire_state unknown; tripwire_last_updated 2026-12-02T00:00:17.338Z."
+    },
+    {
+      "check": "kv_diagnostic_cross_check",
+      "result": "warn",
+      "detail": "ATLAS kv_diagnostic_ok false (diagnostic_present 18/19); kv_keys_all_ok false."
+    },
+    {
+      "check": "epicon_pending_verification",
+      "result": "pass",
+      "detail": "GET /api/epicon/candidates count 0 — zeus: no candidates, verification skipped."
+    },
+    {
+      "check": "vault_quorum_attest",
+      "result": "pass",
+      "detail": "POST /api/vault/attest HTTP 200 — quorum achieved 5/5 for cycle C-512 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only execution_authorized=false"
+    },
+    {
+      "check": "agents_journal_append",
+      "result": "pass",
+      "detail": "POST /api/agents/journal HTTP 200 entry_id journal-ZEUS-C-512-hrmrli mirrored_to_kv true (substrate ledger 503 suspended — pending_immortalization)"
+    }
+  ],
+  "recommendation": "GI layers aligned on kv-live (0.92 green nominal). ATLAS micro matches live composite. Six persistent external lane failures — operator awareness. Close KV diagnostic gap (18/19). sustain_gate_satisfied false — hold seal/execution. No EPICON candidates."
+}
