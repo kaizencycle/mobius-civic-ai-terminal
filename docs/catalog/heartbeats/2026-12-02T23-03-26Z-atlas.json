@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-12-02T23:03:26Z",
+  "agent": "ATLAS",
+  "cycle": "C-513",
+  "gi": 0.758,
+  "mode": "yellow",
+  "source": "kv",
+  "anomalies": [
+    "USGS water conditions",
+    "GovTrack legislation feed"
+  ],
+  "kv_keys": {
+    "ok": true,
+    "available": true,
+    "configured": true,
+    "latencyMs": 3,
+    "error": null,
+    "backup_redis": {
+      "configured": true,
+      "mirror_enabled": true,
+      "read_fallback_enabled": true,
+      "available": true,
+      "latency_ms": 1,
+      "error": null
+    },
+    "kv_continuity_ok": true,
+    "kv_continuity_extended_ok": true,
+    "kv_diagnostic_ok": false,
+    "kv_keys_ok": true,
+    "kv_keys_all_ok": false,
+    "continuity_present": 3,
+    "continuity_required": 3,
+    "continuity_extended_present": 4,
+    "continuity_extended_required": 4,
+    "diagnostic_present": 16,
+    "diagnostic_required": 19,
+    "timestamp": "2026-12-02T23:02:25.175Z"
+  },
+  "seed_attempted": true,
+  "seed_result": "200 OK",
+  "sustain_eligible": false,
+  "classification": "STRESSED",
+  "micro_composite": 0.877,
+  "degraded_agents": 2,
+  "terminal_status": "stressed",
+  "flags": {
+    "integrity_source_mock": false,
+    "integrity_source_kv": true,
+    "integrity_source_live": false,
+    "micro_anomaly_severity_flag": true,
+    "kv_keys_all_ok": false,
+    "tripwire_active": true,
+    "kv_diagnostic_ok": false
+  },
+  "seed_http": "200",
+  "journal_status": 200,
+  "journal_route": "agents/journal",
+  "journal_ok": true,
+  "journal_id": "journal-ATLAS-C-513-kehbgp",
+  "journal_canonical": false,
+  "last_journal_cycle": "C-513",
+  "seed_seeded_keys": [
+    "GI_STATE",
+    "HEARTBEAT",
+    "LAST_INGEST",
+    "SIGNAL_SNAPSHOT"
+  ],
+  "gi_provenance": "kv-live",
+  "tripwire": {
+    "active": true,
+    "level": "elevated",
+    "reason": "GI 0.758 (yellow); operational STRESSED; tripwire elevated; 2 degraded agents; mutation forbidden",
+    "last_updated": "2026-12-02T22:00:58.999Z"
+  },
+  "decision_state_sustain_eligible": true,
+  "decision_state_sustain_gate_satisfied": false,
+  "gi_age_seconds": 47
+}
