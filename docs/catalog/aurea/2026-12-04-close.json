@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-12-04T03:08:01.025558Z",
+  "agent": "AUREA",
+  "cycle": "C-514",
+  "gi_final": 0.64,
+  "gi_mode": "yellow",
+  "gi_source": "kv",
+  "gi_range_24h": {
+    "min": 0.64,
+    "max": 0.9
+  },
+  "overall_sentiment": 0.679,
+  "financial_score": 0.41,
+  "environ_score": 0.914,
+  "civic_score": 0.7,
+  "event_count_24h": 0,
+  "event_counts_by_type": {
+    "merge": 0,
+    "heartbeat": 0,
+    "catalog": 0,
+    "epicon": 0,
+    "zeus_verify": 0,
+    "eve_synthesis": 0,
+    "agent_journal": 0,
+    "unknown": 0
+  },
+  "model_provider": "gi_only",
+  "model_name": null,
+  "model_status": "skipped",
+  "synthesis": "Mobius closed the cycle in yellow posture with GI at 0.64. The EPICON feed was degraded and registered 0 events over the last 24 hours, with the strongest visible signal in ENVIRON. ZEUS verification status is disputed, and the heartbeat trend is rising. Forward signal: watch USGS water conditions, GovTrack legislation feed, and Cloudflare infrastructure status for confirmation or drift in the next cycle.",
+  "forward_signal": "Watch USGS water conditions, GovTrack legislation feed, and Cloudflare infrastructure status for confirmation or drift in the next cycle.",
+  "zeus_status": "disputed",
+  "heartbeat_gi_trend": "rising",
+  "anomalies": [
+    {
+      "source": "gaia-noaa-alerts",
+      "label": "NOAA active weather alerts",
+      "severity": "watch"
+    },
+    {
+      "source": "gaia-openaq",
+      "label": "OpenAQ air quality",
+      "severity": "watch"
+    },
+    {
+      "source": "gaia-usgs-water",
+      "label": "USGS water conditions",
+      "severity": "elevated"
+    },
+    {
+      "source": "themis-govtrack",
+      "label": "GovTrack legislation feed",
+      "severity": "elevated"
+    },
+    {
+      "source": "daedalus-cloudflare-radar",
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch"
+    }
+  ],
+  "quorum_attested": true
+}
