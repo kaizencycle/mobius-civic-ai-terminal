@@ -85,7 +85,7 @@
     "SIGNAL_SNAPSHOT"
   ],
   "sustain_eligible": false,
-  "classification": "CRITICAL",
+  "classification": "STRESSED",
   "micro_composite": 0.833,
   "micro_cycle": "C-516",
   "degraded_agents": 3,
@@ -105,7 +105,7 @@
     "kv_keys_all_ok": false,
     "kv_diagnostic_ok": false,
     "tripwire_active": true,
-    "gi_below_floor": true
+    "gi_below_floor": false
   },
   "last_journal_cycle": "C-516",
   "force_journal": false,
