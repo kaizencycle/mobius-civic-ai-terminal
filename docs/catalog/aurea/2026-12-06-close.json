@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-06T03:07:53.051Z",
+  "agent": "AUREA",
+  "cycle": "C-516",
+  "gi_final": 0.82,
+  "gi_mode": "green",
+  "gi_source": "kv",
+  "gi_range_24h": {
+    "min": 0.66,
+    "max": 0.93
+  },
+  "overall_sentiment": 0.757,
+  "financial_score": 0.715,
+  "environ_score": 0.845,
+  "civic_score": 0.783,
+  "event_count_24h": 0,
+  "event_counts_by_type": {
+    "merge": 0,
+    "heartbeat": 0,
+    "catalog": 0,
+    "epicon": 0,
+    "zeus_verify": 0,
+    "eve_synthesis": 0,
+    "agent_journal": 0,
+    "unknown": 0
+  },
+  "model_provider": "gi_only",
+  "model_name": null,
+  "model_status": "skipped",
+  "synthesis": "Mobius closed the cycle in green posture with GI at 0.82. The ledger registered 0 events over the last 24 hours, with the strongest visible signal in INSTITUTIONAL. ZEUS verification status is disputed, and the heartbeat trend is rising. Watch institutional verification alignment and governance feeds for confirmation or drift in the next cycle.",
+  "forward_signal": "Watch institutional verification alignment and governance feeds for confirmation or drift in the next cycle.",
+  "zeus_status": "disputed",
+  "heartbeat_gi_trend": "rising",
+  "anomalies": [],
+  "quorum_attested": true
+}
