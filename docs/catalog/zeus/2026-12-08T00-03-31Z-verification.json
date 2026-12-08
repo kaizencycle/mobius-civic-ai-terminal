@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-12-08T00:03:31.000Z",
+  "agent": "ZEUS",
+  "cycle": "C-518",
+  "verification_status": "disputed",
+  "gi_verified": true,
+  "gi_source": "kv-live",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-08T00-02-20Z-atlas.json",
+  "atlas_gi": 0.82,
+  "integrity_gi": 0.779,
+  "live_micro_composite": 0.865,
+  "atlas_micro_composite": 0.865,
+  "anomaly_persistence": {
+    "USGS water conditions": "persistent",
+    "HN Algolia search health": "persistent",
+    "GovTrack legislation feed": "persistent",
+    "Cloudflare infrastructure status": "persistent",
+    "kv_diagnostic_gap": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — quorum achieved 5/5 for cycle C-518 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only execution_authorized=false",
+  "journal_entry_id": "journal-ZEUS-C-518-7d33m1",
+  "findings": [
+    {
+      "check": "atlas_heartbeat_read",
+      "result": "pass",
+      "detail": "Latest catalog heartbeat docs/catalog/heartbeats/2026-12-08T00-02-20Z-atlas.json — GI 0.82 (gi_pre_seed/post_seed 0.82/0.82), mode green, source kv, classification STRESSED, micro_composite 0.865, sustain_eligible false, seed_result 200 OK, terminal_status nominal; 4 catalog anomalies; kv_diagnostic_ok false (16/19); kv_keys_ok true; tripwire active elevated (Hormuz Transit Fee Risk); gi_provenance kv-live; degraded_agents 3."
+    },
+    {
+      "check": "signals_micro_vs_atlas",
+      "result": "pass",
+      "detail": "Live micro composite 0.865 vs ATLAS micro_composite 0.865 (delta 0, cached=false). failedInstruments: gaia-usgs-water, hermes-hn-algolia, themis-govtrack — match ATLAS elevated anomalies; Cloudflare 0.7 watch consistent."
+    },
+    {
+      "check": "integrity_status_mock_flag",
+      "result": "pass",
+      "detail": "GET /api/integrity-status source kv (not mock); gi_provenance kv-live; global_integrity 0.779 mode yellow; terminal_status stressed; degraded true."
+    },
+    {
+      "check": "gi_cross_layer_sanity",
+      "result": "warn",
+      "detail": "ATLAS GI 0.82 vs integrity GI 0.779 (delta 0.041). Live micro composite 0.865 matches ATLAS micro_composite exactly."
+    },
+    {
+      "check": "classification_cross_check",
+      "result": "pass",
+      "detail": "ATLAS classification STRESSED vs integrity decision_state operational_classification STRESSED — aligned."
+    },
+    {
+      "check": "sustain_eligible_cross_check",
+      "result": "warn",
+      "detail": "ATLAS sustain_eligible false vs integrity decision_state sustain_eligible true (both sustain_gate_satisfied false). ATLAS heartbeat decision_state_sustain_eligible true — top-level field inconsistent within ATLAS payload."
+    },
+    {
+      "check": "mode_cross_check",
+      "result": "fail",
+      "detail": "ATLAS mode green vs integrity mode yellow (stored_mode yellow, derived_mode yellow) — presentation divergence despite shared KV path."
+    },
+    {
+      "check": "terminal_status_cross_check",
+      "result": "fail",
+      "detail": "ATLAS terminal_status nominal vs integrity terminal_status stressed — cross-layer operator surface mismatch."
+    },
+    {
+      "check": "anomaly_persistence",
+      "result": "warn",
+      "detail": "USGS water, HN Algolia, and GovTrack remain hard failures on live micro; Cloudflare watch persistent; kv_diagnostic_gap persistent (16/19 on latest ATLAS snapshot)."
+    },
+    {
+      "check": "tripwire_cross_check",
+      "result": "pass",
+      "detail": "ATLAS tripwire active elevated vs integrity decision_state tripwire_state elevated (tripwire_last_updated 2026-12-08T00:01:36.678Z)."
+    },
+    {
+      "check": "kv_diagnostic_cross_check",
+      "result": "warn",
+      "detail": "ATLAS kv_diagnostic_ok false (diagnostic_present 16/19); kv_keys_all_ok false."
+    },
+    {
+      "check": "epicon_pending_verification",
+      "result": "pass",
+      "detail": "GET /api/epicon/candidates count 0 — zeus: no candidates, verification skipped (no POST /api/zeus/verify or /api/epicon/publish)."
+    },
+    {
+      "check": "vault_quorum_attest",
+      "result": "pass",
+      "detail": "POST /api/vault/attest HTTP 200 — quorum achieved 5/5 for cycle C-518 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only execution_authorized=false"
+    },
+    {
+      "check": "agents_journal_append",
+      "result": "pass",
+      "detail": "POST /api/agents/journal HTTP 200 entry_id journal-ZEUS-C-518-7d33m1 mirrored_to_kv true (substrate ledger 503 suspended — pending_immortalization true)"
+    }
+  ],
+  "recommendation": "C-518 disputed: KV-live path (not mock) and micro composite aligned (0.865) but ATLAS catalog vs integrity-status diverge on GI (0.82 vs 0.779), mode (green vs yellow), and terminal_status (nominal vs stressed). Restore gaia-usgs-water, hermes-hn-algolia, themis-govtrack; complete KV diagnostic keys (16/19). Reconcile sustain_eligible semantics. No EPICON candidates."
+}
