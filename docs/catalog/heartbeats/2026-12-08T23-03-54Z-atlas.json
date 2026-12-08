@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-12-08T23:03:54Z",
+  "agent": "ATLAS",
+  "cycle": "C-519",
+  "gi": 0.791,
+  "mode": "yellow",
+  "source": "kv",
+  "anomalies": [
+    {
+      "label": "NOAA active weather alerts",
+      "severity": "elevated",
+      "source": "primary"
+    },
+    {
+      "label": "USGS water conditions",
+      "severity": "elevated",
+      "source": "error"
+    },
+    {
+      "label": "HN Algolia search health",
+      "severity": "elevated",
+      "source": "error"
+    },
+    {
+      "label": "data.gov dataset freshness",
+      "severity": "elevated",
+      "source": "fallback"
+    },
+    {
+      "label": "GovTrack legislation feed",
+      "severity": "elevated",
+      "source": "error"
+    },
+    {
+      "label": "Transparency International API",
+      "severity": "elevated",
+      "source": "fallback"
+    },
+    {
+      "label": "Cloudflare infrastructure status",
+      "severity": "elevated",
+      "source": "primary"
+    }
+  ],
+  "kv_keys": {
+    "ok": true,
+    "available": true,
+    "configured": true,
+    "latencyMs": 3,
+    "error": null,
+    "backup_redis": {
+      "configured": true,
+      "mirror_enabled": true,
+      "read_fallback_enabled": true,
+      "available": true,
+      "latency_ms": 1,
+      "error": null
+    },
+    "kv_continuity_ok": true,
+    "kv_continuity_extended_ok": true,
+    "kv_diagnostic_ok": false,
+    "kv_keys_ok": true,
+    "kv_keys_all_ok": false,
+    "continuity_present": 3,
+    "continuity_required": 3,
+    "continuity_extended_present": 4,
+    "continuity_extended_required": 4,
+    "diagnostic_present": 18,
+    "diagnostic_required": 19,
+    "timestamp": "2026-12-08T23:01:06.983Z"
+  },
+  "seed_attempted": true,
+  "seed_result": "200 OK",
+  "sustain_eligible": false,
+  "gi_pre_seed": 0.81,
+  "gi_post_seed": 0.791,
+  "classification": "STRESSED",
+  "micro_composite": 0.856,
+  "micro_cycle": "C-519",
+  "degraded_agents": 0,
+  "terminal_status": "stressed",
+  "seed_seeded_keys": [
+    "GI_STATE",
+    "HEARTBEAT",
+    "LAST_INGEST",
+    "SIGNAL_SNAPSHOT"
+  ],
+  "tripwire": {
+    "active": true,
+    "level": "elevated",
+    "reason": "Hormuz Transit Fee Risk \u2014 Monitoring whether Iran formalizes transit fees and turns passage into an overt leverage instrument",
+    "last_updated": "2026-12-08T23:03:19.245Z"
+  },
+  "flags": {
+    "integrity_source_mock": false,
+    "integrity_source_kv": true,
+    "integrity_source_live": false,
+    "kv_diagnostic_ok": false,
+    "kv_keys_all_ok": false,
+    "tripwire_active": true
+  },
+  "journal_status": 200,
+  "journal_id": "journal-ATLAS-C-519-y8mpvr",
+  "journal_ok": true
+}
