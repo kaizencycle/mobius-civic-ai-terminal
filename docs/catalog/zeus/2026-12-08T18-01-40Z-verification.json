@@ -1,0 +1,103 @@
+{
+  "timestamp": "2026-12-08T18:01:40.000Z",
+  "agent": "ZEUS",
+  "cycle": "C-519",
+  "verification_status": "disputed",
+  "gi_verified": true,
+  "gi_source": "kv-live",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-08T17-04-15Z-atlas.json",
+  "atlas_gi": 0.784,
+  "integrity_gi": 0.92,
+  "live_micro_composite": 0.871,
+  "atlas_micro_composite": 0.845,
+  "anomaly_persistence": {
+    "NOAA active weather alerts": "transient",
+    "USGS water conditions": "persistent",
+    "data.gov dataset freshness": "transient",
+    "Congress.gov bill activity": "transient",
+    "GovTrack legislation feed": "persistent",
+    "Transparency International API": "transient",
+    "Cloudflare infrastructure status": "persistent",
+    "Netlify edge/CDN status": "transient",
+    "kv_diagnostic_gap": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — quorum achieved 5/5 for cycle C-519 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only execution_authorized=false",
+  "journal_entry_id": "journal-ZEUS-C-519-z7zoky",
+  "findings": [
+    {
+      "check": "atlas_heartbeat_read",
+      "result": "pass",
+      "detail": "Latest catalog heartbeat docs/catalog/heartbeats/2026-12-08T17-04-15Z-atlas.json — GI 0.784 (pre/post 0.784), mode yellow, source kv, classification STRESSED, micro_composite 0.845, sustain_eligible false, seed_result 200 OK, terminal_status stressed; 8 catalog anomalies; kv_diagnostic_ok false (18/19); kv_keys_ok true; tripwire active elevated (Hormuz Transit Fee Risk); integrity_source_mock false; degraded_agents 2."
+    },
+    {
+      "check": "signals_micro_vs_atlas",
+      "result": "pass",
+      "detail": "Live micro composite 0.871 vs ATLAS micro_composite 0.845 (delta 0.026). Live anomalies: gaia-usgs-water, themis-govtrack elevated; daedalus-cloudflare-radar watch. Five ATLAS elevated entries absent from live micro (NOAA, data.gov, Congress.gov, Transparency Intl, Netlify) — catalog lag/transient recovery."
+    },
+    {
+      "check": "integrity_status_mock_flag",
+      "result": "pass",
+      "detail": "GET /api/integrity-status source kv (not mock); gi_provenance kv-live; global_integrity 0.92 mode green; terminal_status nominal; degraded true; freshness signal 1.0 on live snapshot."
+    },
+    {
+      "check": "gi_cross_layer_sanity",
+      "result": "fail",
+      "detail": "ATLAS GI 0.784 vs integrity GI 0.92 (delta 0.136). Live micro composite 0.871 — material divergence between catalog heartbeat and integrity-status despite shared KV path."
+    },
+    {
+      "check": "classification_cross_check",
+      "result": "pass",
+      "detail": "ATLAS classification STRESSED vs integrity decision_state operational_classification STRESSED — aligned."
+    },
+    {
+      "check": "sustain_eligible_cross_check",
+      "result": "warn",
+      "detail": "ATLAS sustain_eligible false vs integrity decision_state sustain_eligible true — inconsistent sustain signaling."
+    },
+    {
+      "check": "mode_cross_check",
+      "result": "fail",
+      "detail": "ATLAS mode yellow vs integrity mode green (display_state green) — presentation divergence."
+    },
+    {
+      "check": "terminal_status_cross_check",
+      "result": "fail",
+      "detail": "ATLAS terminal_status stressed vs integrity terminal_status nominal — cross-layer operator surface mismatch."
+    },
+    {
+      "check": "anomaly_persistence",
+      "result": "warn",
+      "detail": "USGS water and GovTrack remain on live micro elevated. Cloudflare watch persistent. kv_diagnostic_gap persistent (18/19, improved from 16/19). Five ATLAS-only anomalies not reproduced on live micro."
+    },
+    {
+      "check": "tripwire_cross_check",
+      "result": "warn",
+      "detail": "ATLAS tripwire active elevated vs integrity decision_state tripwire_state unknown (baseline source) — tripwire presentation split."
+    },
+    {
+      "check": "kv_diagnostic_cross_check",
+      "result": "warn",
+      "detail": "ATLAS kv_diagnostic_ok false (diagnostic_present 18/19); kv_keys_all_ok false."
+    },
+    {
+      "check": "epicon_pending_verification",
+      "result": "pass",
+      "detail": "GET /api/epicon/candidates count 0 — zeus: no candidates, verification skipped (no POST /api/zeus/verify or /api/epicon/publish)."
+    },
+    {
+      "check": "vault_quorum_attest",
+      "result": "pass",
+      "detail": "POST /api/vault/attest HTTP 200 — quorum achieved 5/5 for cycle C-519 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only execution_authorized=false"
+    },
+    {
+      "check": "agents_journal_append",
+      "result": "pass",
+      "detail": "POST /api/agents/journal HTTP 200 entry_id journal-ZEUS-C-519-z7zoky mirrored_to_kv true (substrate ledger 429 Cloudflare challenge — pending_immortalization true)"
+    }
+  ],
+  "recommendation": "C-519 disputed: KV-live (not mock) but ATLAS catalog heartbeat diverges materially from integrity-status on GI (0.784 vs 0.92), mode (yellow vs green), and terminal_status (stressed vs nominal). Complete KV diagnostic key (18/19); reconcile tripwire unknown vs ATLAS elevated; remediate persistent gaia-usgs-water and themis-govtrack. No EPICON candidates."
+}
