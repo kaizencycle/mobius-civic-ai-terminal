@@ -1,30 +1,7 @@
 {
   "repo": "kaizencycle/mobius-civic-ai-terminal",
-  "updated_at": "2026-12-09T03:30:50Z",
+  "updated_at": "2026-12-09T17:44:22Z",
   "timeline": [
-    {
-      "repo": "kaizencycle/mobius-civic-ai-terminal",
-      "generated_at": "2026-08-18T10:32:50Z",
-      "cycle": "C-407",
-      "stats": {
-        "total_commits": 8071,
-        "total_files": 5520,
-        "lines_of_code": 123104,
-        "api_routes": 228
-      },
-      "integrity": {
-        "gi": 0.78,
-        "mode": "yellow",
-        "terminal_status": "stressed"
-      },
-      "agents": {
-        "canonical_count": 8,
-        "micro_count": 4,
-        "micro_sources_total": 9
-      },
-      "recent_prs_merged": 37,
-      "deployment_state": "unknown"
-    },
     {
       "repo": "kaizencycle/mobius-civic-ai-terminal",
       "generated_at": "2026-08-18T12:53:43Z",
@@ -11486,6 +11463,29 @@
       "stats": {
         "total_commits": 12764,
         "total_files": 9374,
+        "lines_of_code": 136734,
+        "api_routes": 237
+      },
+      "integrity": {
+        "gi": 0.78,
+        "mode": "yellow",
+        "terminal_status": "stressed"
+      },
+      "agents": {
+        "canonical_count": 8,
+        "micro_count": 4,
+        "micro_sources_total": 9
+      },
+      "recent_prs_merged": 0,
+      "deployment_state": "unknown"
+    },
+    {
+      "repo": "kaizencycle/mobius-civic-ai-terminal",
+      "generated_at": "2026-12-09T17:44:22Z",
+      "cycle": "C-520",
+      "stats": {
+        "total_commits": 12783,
+        "total_files": 9391,
         "lines_of_code": 136734,
         "api_routes": 237
       },
