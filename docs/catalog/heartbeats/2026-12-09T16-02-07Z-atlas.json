@@ -83,6 +83,6 @@
   "journal_status": 200,
   "journal_id": "journal-ATLAS-C-520-3fwywn",
   "journal_ok": true,
-    "journal_mirrored_to_kv": true,
-    "journal_substrate_error": "Error: ledger 503: service suspended (substrate mirror deferred; KV lane OK)"
-  }
+  "journal_mirrored_to_kv": true,
+  "journal_substrate_error": "Error: ledger 503: service suspended (substrate mirror deferred; KV lane OK)"
+}
