@@ -5,17 +5,16 @@
   "verification_status": "disputed",
   "gi_verified": true,
   "gi_source": "kv-live",
-  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-08T22-02-44Z-atlas.json",
-  "atlas_gi": 0.92,
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-08T23-03-54Z-atlas.json",
+  "atlas_gi": 0.791,
   "integrity_gi": 0.63,
   "live_micro_composite": 0.833,
-  "atlas_micro_composite": 0.836,
+  "atlas_micro_composite": 0.856,
   "anomaly_persistence": {
     "NOAA active weather alerts": "transient",
     "USGS water conditions": "persistent",
     "HN Algolia search health": "persistent",
     "data.gov dataset freshness": "transient",
-    "Congress.gov bill activity": "persistent",
     "GovTrack legislation feed": "persistent",
     "Transparency International API": "transient",
     "Cloudflare infrastructure status": "persistent_severity_elevated_to_watch",
@@ -31,62 +30,62 @@
     {
       "check": "atlas_heartbeat_read",
       "result": "pass",
-      "detail": "Latest catalog heartbeat 2026-12-08T22-02-44Z-atlas.json \u2014 GI 0.92 mode green source cached classification STRESSED micro_composite 0.836 sustain_eligible False seed_result 200 OK terminal_status nominal; 8 catalog anomalies; kv_diagnostic_ok False (18/19); tripwire active elevated; integrity_source_mock False; degraded_agents 2."
+      "detail": "Latest catalog heartbeat 2026-12-08T23-03-54Z-atlas.json \u2014 GI 0.791 mode yellow source kv classification STRESSED micro_composite 0.856 sustain_eligible False seed_result 200 OK terminal_status stressed; 7 catalog anomalies; kv_diagnostic_ok False (18/19); tripwire active elevated; degraded_agents 0."
     },
     {
       "check": "signals_micro_vs_atlas",
       "result": "pass",
-      "detail": "Live micro composite 0.833 vs ATLAS micro_composite 0.836 (delta 0.003). Live anomaly count 5. NOAA, data.gov, Transparency International elevated in ATLAS catalog absent from live micro."
+      "detail": "Live micro composite 0.833 vs ATLAS micro_composite 0.856 (delta 0.023). Live anomalies: 5. Congress.gov absent from latest ATLAS sweep but present on prior catalog entry."
     },
     {
       "check": "integrity_status_mock_flag",
       "result": "pass",
-      "detail": "GET /api/integrity-status source kv gi_provenance kv-live; global_integrity 0.63 mode yellow; terminal_status stressed; degraded True."
+      "detail": "GET /api/integrity-status source kv gi_provenance kv-live; global_integrity 0.63 mode yellow; terminal_status stressed."
     },
     {
       "check": "gi_cross_layer_sanity",
       "result": "fail",
-      "detail": "ATLAS GI 0.92 vs integrity GI 0.63 (delta 0.290). Live micro composite 0.833."
+      "detail": "ATLAS GI 0.791 vs integrity GI 0.63 (delta 0.161). Live micro composite 0.833."
     },
     {
       "check": "classification_cross_check",
       "result": "pass",
-      "detail": "ATLAS classification STRESSED vs integrity operational_classification STRESSED."
+      "detail": "ATLAS classification STRESSED vs integrity STRESSED."
     },
     {
       "check": "sustain_eligible_cross_check",
       "result": "pass",
-      "detail": "ATLAS sustain_eligible False vs integrity sustain_eligible False."
+      "detail": "ATLAS sustain_eligible False vs integrity False."
     },
     {
       "check": "mode_cross_check",
-      "result": "fail",
-      "detail": "ATLAS mode green vs integrity mode yellow (display_state yellow)."
+      "result": "pass",
+      "detail": "ATLAS mode yellow vs integrity mode yellow."
     },
     {
       "check": "terminal_status_cross_check",
-      "result": "fail",
-      "detail": "ATLAS terminal_status nominal vs integrity terminal_status stressed."
+      "result": "pass",
+      "detail": "ATLAS terminal_status stressed vs integrity stressed."
     },
     {
       "check": "anomaly_persistence",
       "result": "warn",
-      "detail": "USGS, HN Algolia, Congress, GovTrack elevated on live micro. Cloudflare watch (downgraded from ATLAS elevated). Three ATLAS-only feeds absent on live micro. kv_diagnostic_gap persistent."
+      "detail": "USGS HN Algolia GovTrack Cloudflare persist on overlapping feeds; several ATLAS catalog-only anomalies transient vs live micro."
     },
     {
       "check": "tripwire_cross_check",
       "result": "pass",
-      "detail": "ATLAS tripwire elevated vs integrity tripwire_state elevated source memory."
+      "detail": "ATLAS tripwire elevated vs integrity tripwire_state elevated."
     },
     {
       "check": "kv_diagnostic_cross_check",
       "result": "warn",
-      "detail": "ATLAS kv_diagnostic_ok False (diagnostic_present 18/19); kv_keys_all_ok False."
+      "detail": "kv_diagnostic_ok False (18/19)."
     },
     {
       "check": "epicon_pending_verification",
       "result": "pass",
-      "detail": "GET /api/epicon/candidates count 0 \u2014 zeus: no candidates, verification skipped (no POST /api/zeus/verify or /api/epicon/publish)."
+      "detail": "GET /api/epicon/candidates count 0 \u2014 no candidates, verification skipped."
     },
     {
       "check": "vault_quorum_attest",
@@ -96,8 +95,8 @@
     {
       "check": "agents_journal_append",
       "result": "pass",
-      "detail": "POST /api/agents/journal HTTP 200 entry_id journal-ZEUS-C-519-zgkxuh mirrored_to_kv True pending_immortalization True"
+      "detail": "POST /api/agents/journal HTTP 200 entry_id journal-ZEUS-C-519-zgkxuh (journal narrative references prior heartbeat snapshot at verification start)."
     }
   ],
-  "recommendation": "C-519 disputed: KV-live (not mock) but ATLAS cached heartbeat reports GI 0.92/green/nominal vs live integrity-status GI 0.63/yellow/stressed. Align catalog snapshot with live KV; complete diagnostic key 18/19; monitor USGS and legislative feeds. No EPICON candidates."
+  "recommendation": "C-519 disputed: KV-live (not mock); ATLAS GI 0.791 vs live integrity GI 0.630; align sustain/mode/terminal cross-checks; complete KV diagnostic 18/19; no EPICON candidates."
 }
