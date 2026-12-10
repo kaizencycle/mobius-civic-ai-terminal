@@ -5,17 +5,17 @@
   "verification_status": "disputed",
   "gi_verified": false,
   "gi_source": "live",
-  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-10T11-06-50Z-atlas.json",
-  "atlas_gi": 0.82,
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-10T12-02-42Z-atlas.json",
+  "atlas_gi": 0.64,
   "integrity_gi": 0.9,
   "live_micro_composite": 0.828,
-  "atlas_micro_composite": 0.835,
+  "atlas_micro_composite": 0.828,
   "anomaly_persistence": {
+    "NOAA active weather alerts": "persistent",
     "USGS water conditions": "persistent",
+    "HN Algolia search health": "persistent",
     "GovTrack legislation feed": "persistent",
-    "Congress.gov bill activity": "transient",
-    "NOAA active weather alerts": "transient",
-    "HN Algolia search health": "transient"
+    "Congress.gov bill activity": "resolved"
   },
   "candidates_reviewed": 0,
   "candidates_confirmed": 0,
@@ -27,12 +27,12 @@
     {
       "check": "atlas_heartbeat_read",
       "result": "pass",
-      "detail": "Latest catalog heartbeat 2026-12-10T11-06-50Z-atlas.json — GI 0.82 mode green source kv classification STRESSED micro_composite 0.835 sustain_eligible false seed_result 200 OK terminal_status nominal; anomalies USGS water, Congress.gov, GovTrack elevated; kv_diagnostic_ok false (17/19); tripwire elevated Hormuz; degraded_agents 2."
+      "detail": "Latest catalog heartbeat 2026-12-10T12-02-42Z-atlas.json — GI 0.64 mode yellow source kv (cached) classification CRITICAL micro_composite 0.828 sustain_eligible false seed_result 200 OK terminal_status stressed; anomalies NOAA alerts, USGS water, HN Algolia, GovTrack elevated; kv_diagnostic_ok false (18/19); tripwire elevated; degraded_agents 2."
     },
     {
       "check": "signals_micro_vs_atlas",
-      "result": "warn",
-      "detail": "Live micro composite 0.828 vs ATLAS micro_composite 0.835 (delta 0.007). USGS water and GovTrack still erroring; Congress.gov primary OK on live sweep (ATLAS had elevated). Live sweep also reports NOAA alerts and HN Algolia failures not listed in ATLAS anomalies."
+      "result": "pass",
+      "detail": "Live micro composite 0.828 matches ATLAS micro_composite 0.828. Same four instrument failures: NOAA alerts, USGS water, HN Algolia, GovTrack."
     },
     {
       "check": "integrity_status_mock_flag",
@@ -42,22 +42,22 @@
     {
       "check": "gi_cross_layer_sanity",
       "result": "fail",
-      "detail": "ATLAS GI 0.82 vs integrity GI 0.9 (delta 0.08) vs live micro 0.828 (delta 0.008 vs ATLAS micro). Cached ATLAS headline diverges from integrity KV layer while micro aligns closely with ATLAS micro_composite."
+      "detail": "ATLAS GI 0.64 vs integrity GI 0.9 (delta 0.26) while micro_composite 0.828 agrees with live micro. KV GI headline and instrument-plane composite diverge within the same cycle."
     },
     {
       "check": "mode_cross_check",
-      "result": "pass",
-      "detail": "ATLAS mode green vs integrity mode green."
+      "result": "fail",
+      "detail": "ATLAS mode yellow vs integrity mode green."
     },
     {
       "check": "terminal_status_cross_check",
-      "result": "pass",
-      "detail": "ATLAS terminal_status nominal vs integrity terminal_status nominal."
+      "result": "fail",
+      "detail": "ATLAS terminal_status stressed vs integrity terminal_status nominal."
     },
     {
       "check": "anomaly_persistence",
       "result": "warn",
-      "detail": "USGS water and GovTrack persistent ~57m after ATLAS heartbeat; Congress.gov resolved on live micro; NOAA and HN Algolia newly failing on independent sweep."
+      "detail": "All four ATLAS-flagged instrument anomalies still present on independent micro sweep."
     },
     {
       "check": "epicon_pending_verification",
@@ -75,5 +75,5 @@
       "detail": "POST /api/agents/journal HTTP 200 entry_id journal-ZEUS-C-521-6vy78i mirrored_to_kv true; substrate ledger 503 suspended (pending_immortalization)."
     }
   ],
-  "recommendation": "Treat ATLAS catalog GI (0.82) as stale vs live integrity-status (0.9) for seal/GI decisions; micro layer (0.828 vs 0.835) is aligned. Persistent USGS water and GovTrack stress plus rotating NOAA/HN failures warrant operator monitoring. KV is live not mock. Substrate ledger suspend blocks canonical journal immortalization."
+  "recommendation": "Micro sweep confirms ATLAS instrument plane (0.828, four failures). Do not treat integrity-status GI 0.9 / green / nominal as consistent with ATLAS CRITICAL/yellow/stressed without cross-layer reconciliation. KV is live not mock. Substrate ledger suspend blocks canonical journal immortalization."
 }
