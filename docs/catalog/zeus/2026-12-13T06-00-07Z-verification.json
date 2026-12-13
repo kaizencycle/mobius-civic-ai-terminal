@@ -23,7 +23,7 @@
     {
       "check": "ATLAS heartbeat (latest catalog artifact)",
       "result": "pass",
-      "detail": "Read docs/catalog/heartbeats/2026-12-13T04-05-10Z-atlas.json: gi=0.82, mode=green, source=kv, micro_composite=0.871, anomalies=3 (USGS elevated, GovTrack elevated, Cloudflare watch), seed_result=200 OK, sustain_eligible=false, terminal_status=nominal, tripwire elevated (runtime), kv_diagnostic_ok=false (16/19)."
+      "detail": "Read docs/catalog/heartbeats/2026-12-13T05-04-56Z-atlas.json (newest on main at commit): gi=0.781, mode=yellow, source=kv, cycle=C-524, anomalies=3 (USGS elevated, GovTrack elevated, Cloudflare watch), seed_result=200 OK, sustain_eligible=false, tripwire elevated (runtime), kv_diagnostic_ok=false (16/19). Prior heartbeat 04-05-10Z was C-523 gi=0.82 green."
     },
     {
       "check": "signals/micro vs ATLAS anomalies",
@@ -33,7 +33,7 @@
     {
       "check": "integrity-status source and GI coherence",
       "result": "warn",
-      "detail": "source=kv (not mock), gi_provenance=kv-live, global_integrity=0.75 mode=yellow vs ATLAS gi=0.82 (delta 0.07). Live micro composite 0.81 aligns with micro path GI. sustain_eligible=true on integrity-status vs false on ATLAS catalog heartbeat. terminal_status=stressed on integrity path."
+      "detail": "source=kv (not mock), gi_provenance=kv-live, global_integrity=0.75 mode=yellow vs ATLAS gi=0.781 (delta 0.031). Live micro composite 0.81 aligns with micro path GI. sustain_eligible=true on integrity-status vs false on latest ATLAS catalog heartbeat. terminal_status=stressed on integrity path."
     },
     {
       "check": "epicon candidates queue",
@@ -51,5 +51,5 @@
       "detail": "POST /api/agents/journal HTTP 200 entry journal-ZEUS-C-524-hrshnp mirrored_to_kv=true; substrate ledger returned 503 (suspended) pending_immortalization=true."
     }
   ],
-  "recommendation": "ATLAS-flagged instruments remain degraded on live micro. Reconcile ATLAS anomaly list with micro failedInstruments (Algolia, Congress, CoinGecko). KV integrity GI 0.75 yellow trails ATLAS catalog 0.82 green—use both with provenance labels. EPICON queue empty. Tripwire elevated on ATLAS. Mutation forbidden; 5/5 quorum receipt does not authorize execution or seal."
+  "recommendation": "ATLAS-flagged instruments remain degraded on live micro. Reconcile ATLAS anomaly list with micro failedInstruments (Algolia, Congress, CoinGecko). KV integrity GI 0.75 and ATLAS catalog 0.781 are aligned within ~0.03 yellow band; live micro composite 0.81 higher—label provenance. EPICON queue empty. Tripwire elevated on ATLAS. Mutation forbidden; 5/5 quorum receipt does not authorize execution or seal."
 }
