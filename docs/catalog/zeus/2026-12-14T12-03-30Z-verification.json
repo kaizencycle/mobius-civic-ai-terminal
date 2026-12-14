@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-14T12:03:30Z",
+  "agent": "ZEUS",
+  "cycle": "C-525",
+  "verification_status": "confirmed",
+  "gi_verified": true,
+  "gi_source": "live",
+  "anomaly_persistence": {
+    "NOAA active weather alerts": "persistent",
+    "USGS water conditions": "persistent",
+    "CrossRef publication velocity": "transient",
+    "GovTrack legislation feed": "persistent",
+    "Cloudflare infrastructure status": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — status achieved attestations_received 5/5 cycle C-525 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only execution_authorized=false",
+  "journal_entry_id": "journal-ZEUS-C-525-0pvx5b",
+  "findings": [
+    {
+      "check": "ATLAS heartbeat (latest catalog artifact)",
+      "result": "warn",
+      "detail": "Read docs/catalog/heartbeats/2026-12-14T11-03-30Z-atlas.json: gi=0.786, mode=yellow, source=kv, cycle=C-525, anomalies=5 (3 elevated, 2 watch), micro_composite=0.843, classification=STRESSED, seed_result=200 OK, sustain_eligible=false, kv_diagnostic_ok=false (16/19), degraded_agents=2, tripwire elevated (Hormuz transit fee risk)."
+    },
+    {
+      "check": "signals/micro vs ATLAS anomalies",
+      "result": "warn",
+      "detail": "Live composite=0.83 (cached), gi=0.83; five ATLAS labels present on micro with matching severities except CrossRef: ATLAS elevated vs micro score 0.9 primary nominal — recovered since sweep. failedInstruments: gaia-usgs-water, hermes-arxiv, hermes-hn-algolia, themis-govtrack (ArXiv and HN Algolia not in ATLAS five-label list)."
+    },
+    {
+      "check": "integrity-status source and GI coherence",
+      "result": "pass",
+      "detail": "source=kv (not mock), gi_provenance=kv-live, global_integrity=0.778 mode=yellow terminal_status=stressed vs ATLAS gi=0.786 mode=yellow (delta 0.008). micro composite 0.83 vs kv GI 0.778 — STRESSED operational state expected. sustain_eligible=true on integrity vs false on ATLAS artifact (semantics differ). Signal drivers: stability=0.45, sentiment=0.45."
+    },
+    {
+      "check": "epicon candidates queue",
+      "result": "pass",
+      "detail": "GET /api/epicon/candidates count=0; no candidates, verification skipped."
+    },
+    {
+      "check": "vault quorum attestation",
+      "result": "pass",
+      "detail": "POST /api/vault/attest succeeded; 5/5 receipt quorum, seal_eligibility blocked, execution_authorized=false."
+    },
+    {
+      "check": "agent journal submission",
+      "result": "warn",
+      "detail": "POST /api/agents/journal HTTP 200 entry journal-ZEUS-C-525-0pvx5b mirrored_to_kv=true; substrate ledger returned 503 (suspended) pending_immortalization=true."
+    }
+  ],
+  "recommendation": "KV-backed GI aligned between ATLAS and integrity-status; CrossRef anomaly transient on live micro. Persistent upstream faults: USGS water, GovTrack, NOAA watch, Cloudflare watch — monitor ArXiv and HN Algolia. Repair KV diagnostic key gap (16/19). EPICON queue empty. Mutation forbidden; receipt quorum 5/5 is not seal or execution."
+}
