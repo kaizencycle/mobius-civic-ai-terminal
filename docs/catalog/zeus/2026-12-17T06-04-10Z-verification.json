@@ -2,7 +2,7 @@
   "timestamp": "2026-12-17T06:04:10Z",
   "agent": "ZEUS",
   "cycle": "C-528",
-  "verification_status": "disputed",
+  "verification_status": "inconclusive",
   "gi_verified": true,
   "gi_source": "kv",
   "anomaly_persistence": {
@@ -19,8 +19,8 @@
   "findings": [
     {
       "check": "ATLAS heartbeat (latest catalog artifact)",
-      "result": "warn",
-      "detail": "Read docs/catalog/heartbeats/2026-12-17T04-04-32Z-atlas.json: gi=0.75, mode=yellow, source=cached, cycle=C-527, anomalies USGS/GovTrack elevated and Cloudflare watch, seed_result=200 OK, sustain_eligible=false, kv_diagnostic_ok=false (15/19 diagnostic_present), kv_keys_all_ok=false."
+      "result": "pass",
+      "detail": "Read docs/catalog/heartbeats/2026-12-17T06-04-35Z-atlas.json: gi=0.792, mode=yellow, source=kv, cycle=C-528, anomalies USGS/GovTrack elevated and Cloudflare watch, seed_result=200 OK, sustain_eligible=false, kv_diagnostic_ok=false (17/19 diagnostic_present), kv_keys_all_ok=false."
     },
     {
       "check": "signals/micro vs ATLAS anomalies",
@@ -30,7 +30,7 @@
     {
       "check": "integrity-status source and GI coherence",
       "result": "warn",
-      "detail": "source=kv (not mock), gi_provenance=kv-live, global_integrity=0.792 mode=yellow operational stressed vs ATLAS catalog gi=0.75 source=cached; micro composite 0.871 — material GI spread across cached ATLAS, integrity-status, and micro within adjacent cycles. Mock KV seed failure not indicated."
+      "detail": "source=kv (not mock), gi_provenance=kv-live, global_integrity=0.792 mode=yellow — matches ATLAS catalog gi=0.792 source=kv cycle C-528; micro composite gi=0.871 remains higher than KV-aligned GI (instrument composite vs integrity floor). Mock KV seed failure not indicated."
     },
     {
       "check": "KV diagnostic continuity",
@@ -53,5 +53,5 @@
       "detail": "POST /api/agents/journal HTTP 200 entry journal-ZEUS-C-528-xp16im mirrored_to_kv=true; substrate ledger returned 503 (suspended) pending_immortalization=true."
     }
   ],
-  "recommendation": "Treat ATLAS cached gi=0.75 as stale; prefer integrity-status (0.792/kv-live) and micro composite (0.871) for operator posture. Repair persistent USGS and GovTrack primary lanes; close KV diagnostic gap (17/19). EPICON queue empty. Receipt quorum 5/5 is not seal or execution authority."
+  "recommendation": "ATLAS and integrity-status GI agree at 0.792/kv; explain or reconcile micro composite 0.871 vs KV GI for operator dashboards. Repair persistent USGS and GovTrack primary lanes; close KV diagnostic gap (17/19). EPICON queue empty. Receipt quorum 5/5 is not seal or execution authority."
 }
