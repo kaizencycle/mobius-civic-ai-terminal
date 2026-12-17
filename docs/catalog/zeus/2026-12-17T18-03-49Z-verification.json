@@ -25,12 +25,12 @@
     {
       "check": "ATLAS heartbeat (latest catalog artifact)",
       "result": "pass",
-      "detail": "Read docs/catalog/heartbeats/2026-12-17T17-04-39Z-atlas.json (latest ATLAS by timestamp): gi=0.93, mode=green, source=kv, cycle=C-528, anomalies NOAA watch + USGS/GovTrack/Congress elevated + Cloudflare watch, seed_result=200 OK, sustain_eligible=false, kv_diagnostic_ok=false (17/19), kv_keys_all_ok=false."
+        "detail": "Read docs/catalog/heartbeats/2026-12-17T18-02-15Z-atlas.json (latest ATLAS by timestamp at push): gi=0.93, mode=green, source=kv, cycle=C-528, seven anomalies match live micro (NOAA/EONET/USGS/HN Algolia/GovTrack/Cloudflare/CoinGecko), seed_result=200 OK, sustain_eligible=false, kv_diagnostic_ok=false (18/19), kv_keys_all_ok=false."
     },
     {
       "check": "signals/micro vs ATLAS anomalies",
       "result": "warn",
-      "detail": "Live composite=0.79 (7 anomalies). USGS, GovTrack, Cloudflare match ATLAS (persistent). NOAA escalated watch→elevated. Congress.gov absent vs ATLAS (transient). New elevated vs ATLAS sweep: gaia-nasa-eonet, hermes-hn-algolia, aurea-coingecko."
+        "detail": "Live composite=0.79 (7 anomalies). Sources and severities align with latest ATLAS 18:02Z artifact (all persistent). Prior 17:04Z ATLAS had Congress elevated and NOAA watch — those deltas resolved by 18:02Z sweep."
     },
     {
       "check": "integrity-status source and GI coherence",
@@ -40,7 +40,7 @@
     {
       "check": "KV diagnostic continuity",
       "result": "warn",
-      "detail": "GET /api/kv/health kv_diagnostic_ok=false diagnostic_present=17/19 kv_keys_all_ok=false — matches ATLAS artifact; two diagnostic keys still missing."
+        "detail": "GET /api/kv/health kv_diagnostic_ok=false diagnostic_present=17/19 at ZEUS probe time; ATLAS 18:02Z reports 18/19 — one diagnostic key still missing, kv_keys_all_ok=false."
     },
     {
       "check": "epicon candidates queue",
@@ -58,5 +58,5 @@
       "detail": "POST /api/agents/journal HTTP 200 entry ZEUS-C-528-1797530600514 mirrored_to_kv=true."
     }
   ],
-  "recommendation": "Close KV diagnostic gap (17/19). Monitor persistent elevated lanes (USGS, GovTrack, NOAA, EONET, HN Algolia, CoinGecko) and Cloudflare watch. Congress.gov elevated in ATLAS was transient in micro. EPICON queue empty. Receipt quorum 5/5 is not seal or execution authority."
+    "recommendation": "Close KV diagnostic gap (18/19 per latest ATLAS, 17/19 at ZEUS kv/health probe). Monitor persistent elevated lanes and Cloudflare watch. EPICON queue empty. Receipt quorum 5/5 is not seal or execution authority."
 }
