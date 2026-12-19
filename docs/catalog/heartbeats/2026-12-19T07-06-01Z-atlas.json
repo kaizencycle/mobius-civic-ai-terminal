@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-19T07:06:01Z",
+  "agent": "ATLAS",
+  "cycle": "C-530",
+  "gi": 0.72,
+  "mode": "yellow",
+  "source": "kv",
+  "anomalies": [
+    {
+      "source": "gaia-noaa-alerts",
+      "label": "NOAA active weather alerts",
+      "severity": "watch"
+    },
+    {
+      "source": "gaia-usgs-water",
+      "label": "USGS water conditions",
+      "severity": "elevated"
+    },
+    {
+      "source": "themis-govtrack",
+      "label": "GovTrack legislation feed",
+      "severity": "elevated"
+    },
+    {
+      "source": "daedalus-cloudflare-radar",
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch"
+    }
+  ],
+  "kv_keys": {
+    "kv_continuity_ok": true,
+    "kv_continuity_extended_ok": true,
+    "kv_diagnostic_ok": false,
+    "kv_keys_ok": true,
+    "kv_keys_all_ok": false,
+    "continuity_present": 3,
+    "continuity_required": 3,
+    "diagnostic_present": 18,
+    "diagnostic_required": 19
+  },
+  "seed_attempted": true,
+  "seed_result": "200 OK",
+  "sustain_eligible": false,
+  "classification": "STRESSED",
+  "terminal_status": "stressed",
+  "tripwire_state": "elevated",
+  "degraded_agents": 3,
+  "journal_entry_id": "journal-ATLAS-C-530-vxzmsv",
+  "flags": [
+    "SOURCE_KV",
+    "KV_FALSE:kv_diagnostic_ok",
+    "KV_FALSE:kv_keys_all_ok",
+    "ANOMALY_ELEVATED:USGS water conditions",
+    "ANOMALY_ELEVATED:GovTrack legislation feed",
+    "TRIPWIRE_ELEVATED",
+    "GI_BELOW_SUSTAIN_THRESHOLD",
+    "SUBSTRATE_LEDGER_503"
+  ]
+}
