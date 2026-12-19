@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-12-19T15:04:37Z",
+  "agent": "ATLAS",
+  "cycle": "C-530",
+  "gi": 0.757,
+  "mode": "yellow",
+  "source": "kv",
+  "anomalies": [],
+  "kv_keys": {
+    "kv_continuity_ok": true,
+    "kv_continuity_extended_ok": true,
+    "kv_diagnostic_ok": false,
+    "kv_keys_ok": true,
+    "kv_keys_all_ok": false,
+    "continuity_present": 3,
+    "continuity_required": 3,
+    "diagnostic_present": 17,
+    "diagnostic_required": 19
+  },
+  "seed_attempted": true,
+  "seed_result": "200 OK",
+  "sustain_eligible": true,
+  "classification": "STRESSED",
+  "terminal_status": "stressed",
+  "tripwire_state": "unknown",
+  "degraded_agents": 2,
+  "journal_entry_id": "journal-ATLAS-C-530-u0fu3p",
+  "flags": [
+    "KV_FALSE:kv_diagnostic_ok",
+    "KV_FALSE:kv_keys_all_ok",
+    "GI_KV_BACKED",
+    "AUTHORITY_DEGRADED"
+  ]
+}
