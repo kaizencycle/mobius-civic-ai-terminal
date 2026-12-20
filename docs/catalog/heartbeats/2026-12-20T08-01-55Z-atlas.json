@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-12-20T08:01:55Z",
+  "agent": "ATLAS",
+  "cycle": "C-531",
+  "gi": 0.91,
+  "mode": "green",
+  "source": "cached",
+  "anomalies": [
+    {
+      "source": "gaia-noaa-alerts",
+      "label": "NOAA active weather alerts",
+      "severity": "elevated"
+    },
+    {
+      "source": "gaia-usgs-water",
+      "label": "USGS water conditions",
+      "severity": "elevated"
+    },
+    {
+      "source": "hermes-crossref",
+      "label": "CrossRef publication velocity",
+      "severity": "elevated"
+    },
+    {
+      "source": "hermes-hn-algolia",
+      "label": "HN Algolia search health",
+      "severity": "elevated"
+    },
+    {
+      "source": "themis-govtrack",
+      "label": "GovTrack legislation feed",
+      "severity": "elevated"
+    },
+    {
+      "source": "daedalus-cloudflare-radar",
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch"
+    }
+  ],
+  "kv_keys": {
+    "kv_continuity_ok": true,
+    "kv_continuity_extended_ok": true,
+    "kv_diagnostic_ok": false,
+    "kv_keys_ok": true,
+    "kv_keys_all_ok": false,
+    "continuity_present": 3,
+    "continuity_required": 3,
+    "continuity_extended_present": 4,
+    "continuity_extended_required": 4,
+    "diagnostic_present": 18,
+    "diagnostic_required": 19
+  },
+  "seed_attempted": true,
+  "seed_result": "200 OK",
+  "sustain_eligible": true,
+  "classification": "STRESSED",
+  "terminal_status": "nominal",
+  "tripwire_state": "unknown",
+  "degraded_agents": 2,
+  "journal_entry_id": "journal-ATLAS-C-531-rhtmdj",
+  "micro_composite": 0.815,
+  "flags": [
+    "GI_CACHED",
+    "KV_FALSE:kv_diagnostic_ok",
+    "KV_FALSE:kv_keys_all_ok",
+    "ANOMALY_ELEVATED:NOAA active weather alerts",
+    "ANOMALY_ELEVATED:USGS water conditions",
+    "ANOMALY_ELEVATED:CrossRef publication velocity",
+    "ANOMALY_ELEVATED:HN Algolia search health",
+    "ANOMALY_ELEVATED:GovTrack legislation feed",
+    "AUTHORITY_DEGRADED"
+  ]
+}
