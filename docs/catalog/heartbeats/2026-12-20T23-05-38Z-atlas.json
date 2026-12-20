@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-12-20T23:05:38.000Z",
+  "agent": "ATLAS",
+  "cycle": "C-531",
+  "gi": 0.78,
+  "mode": "yellow",
+  "source": "kv",
+  "anomalies": [
+    {
+      "source": "gaia-noaa-alerts",
+      "label": "NOAA active weather alerts",
+      "severity": "watch"
+    },
+    {
+      "source": "gaia-usgs-water",
+      "label": "USGS water conditions",
+      "severity": "elevated"
+    },
+    {
+      "source": "themis-govtrack",
+      "label": "GovTrack legislation feed",
+      "severity": "elevated"
+    },
+    {
+      "source": "daedalus-cloudflare-radar",
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch"
+    }
+  ],
+  "kv_keys": {
+    "kv_continuity_ok": true,
+    "kv_continuity_extended_ok": true,
+    "kv_diagnostic_ok": false,
+    "kv_keys_ok": true,
+    "kv_keys_all_ok": false,
+    "continuity_present": 3,
+    "continuity_required": 3,
+    "continuity_extended_present": 4,
+    "continuity_extended_required": 4,
+    "diagnostic_present": 16,
+    "diagnostic_required": 19
+  },
+  "seed_attempted": true,
+  "seed_result": "200 OK",
+  "sustain_eligible": false,
+  "classification": "STRESSED",
+  "terminal_status": "stressed",
+  "tripwire_state": "elevated",
+  "degraded_agents": 2,
+  "journal_entry_id": "journal-ATLAS-C-531-9hop6y",
+  "micro_composite": 0.865
+}
