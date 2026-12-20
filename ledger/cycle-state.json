@@ -4,8 +4,8 @@
   "source": "snapshot-lite+vault+manifest",
   "snapshot_schema_version": "MOBIUS_SNAPSHOT_LITE_1",
   "cycle": "C-531",
-  "as_of": "2026-12-20T15:48:15.138Z",
-  "fetched_at": "2026-12-20T15:48:15.143Z",
+  "as_of": "2026-12-20T19:38:16.924Z",
+  "fetched_at": "2026-12-20T19:38:16.928Z",
   "gi": 0.75,
   "raw_integrity": null,
   "gi_floored": false,
@@ -34,7 +34,7 @@
     "environment": "production"
   },
   "snapshot_meta": {
-    "total_ms": 28,
+    "total_ms": 29,
     "lane_ms": null
   },
   "counting_rules": {
@@ -50,7 +50,7 @@
       "cycle": "C-372",
       "sequence": 2
     },
-    "in_progress_mic": 10693.94017,
+    "in_progress_mic": 10704.088533,
     "in_progress_block": 606,
     "fountain_status": "locked",
     "sustain_cycles_met": false,
