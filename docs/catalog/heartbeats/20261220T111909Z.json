@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-20T11:19:09Z",
+  "health": "degraded",
+  "endpoints": {
+    "micro_agents": true,
+    "integrity": true,
+    "runtime": false
+  },
+  "signals": {
+    "composite": 0.871,
+    "anomalies": 3,
+    "anomaly_names": "gaia-usgs-water, themis-govtrack, daedalus-cloudflare-radar",
+    "gi": 0.75,
+    "mode": "yellow"
+  }
+}
