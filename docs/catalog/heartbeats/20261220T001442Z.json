@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19T18:57:02Z",
+  "timestamp": "2026-12-20T00:14:42Z",
   "health": "degraded",
   "endpoints": {
     "micro_agents": false,
@@ -10,7 +10,7 @@
     "composite": 0.5,
     "anomalies": 0,
     "anomaly_names": "",
-    "gi": 0.82,
-    "mode": "green"
+    "gi": 0.75,
+    "mode": "yellow"
   }
 }
