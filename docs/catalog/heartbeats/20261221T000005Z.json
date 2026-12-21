@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-21T00:00:05Z",
+  "health": "degraded",
+  "endpoints": {
+    "micro_agents": false,
+    "integrity": true,
+    "runtime": false
+  },
+  "signals": {
+    "composite": 0.5,
+    "anomalies": 0,
+    "anomaly_names": "",
+    "gi": 0.64,
+    "mode": "yellow"
+  }
+}
