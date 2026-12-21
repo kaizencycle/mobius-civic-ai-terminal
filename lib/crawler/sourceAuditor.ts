@@ -1,4 +1,6 @@
 import type { RawEvent } from '@/lib/echo/sources';
+import { fetchPublicUrl, readLimitedResponseBody } from '@/lib/net/public-retrieval-transport';
+import { validateLegacyPublicUrl } from '@/lib/net/watchtower/url-policy';
 
 export type SourceAuditPurpose = 'status_integrity_check' | 'documentation_integrity_check' | 'policy_change_check' | 'public_source_check';
 
@@ -17,24 +19,6 @@ export type SourceAuditResult = {
   epicon_ready: boolean;
   error: string | null;
 };
-
-const BLOCKED_HOSTS = new Set(['localhost', '127.0.0.1', '0.0.0.0', '::1']);
-const MAX_AUDIT_BYTES = 120_000;
-const MAX_REDIRECTS = 3;
-
-function normalizeAllowedUrl(raw: string): URL | null {
-  try {
-    const url = new URL(raw.trim());
-    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-    const host = url.hostname.toLowerCase();
-    if (BLOCKED_HOSTS.has(host)) return null;
-    if (/^10\./.test(host) || /^192\.168\./.test(host) || /^169\.254\./.test(host)) return null;
-    if (/^172\.(1[6-9]|2\d|3[0-1])\./.test(host)) return null;
-    return url;
-  } catch {
-    return null;
-  }
-}
 
 function titleFromHtml(html: string): string | null {
   const raw = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
@@ -63,89 +47,18 @@ function scoreAudit(args: { ok: boolean; contentType: string | null; freshness: 
   return Number(Math.max(0, Math.min(1, score)).toFixed(3));
 }
 
-async function fetchPublicUrlWithRedirectValidation(url: URL): Promise<{ response: Response; finalUrl: URL; redirects: string[] }> {
-  let current = url;
-  const redirects: string[] = [];
-
-  for (let i = 0; i <= MAX_REDIRECTS; i += 1) {
-    const response = await fetch(current.toString(), {
-      redirect: 'manual',
-      signal: AbortSignal.timeout(10_000),
-      headers: { 'user-agent': 'Mobius-Integrity-Source-Auditor/0.1' },
-    });
-
-    if (response.status < 300 || response.status >= 400) {
-      return { response, finalUrl: current, redirects };
-    }
-
-    const location = response.headers.get('location');
-    if (!location) {
-      return { response, finalUrl: current, redirects };
-    }
-
-    const next = normalizeAllowedUrl(new URL(location, current).toString());
-    if (!next) {
-      throw new Error('blocked_redirect_target');
-    }
-
-    redirects.push(next.toString());
-    current = next;
-  }
-
-  throw new Error('redirect_limit_exceeded');
-}
-
-async function readLimitedText(response: Response, maxBytes = MAX_AUDIT_BYTES): Promise<{ text: string; truncated: boolean }> {
-  if (!response.body) {
-    return { text: '', truncated: false };
-  }
-
-  const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let received = 0;
-  let truncated = false;
-
-  try {
-    while (received < maxBytes) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (!value) continue;
-
-      const remaining = maxBytes - received;
-      if (value.byteLength > remaining) {
-        chunks.push(value.slice(0, remaining));
-        received += remaining;
-        truncated = true;
-        await reader.cancel().catch(() => {});
-        break;
-      }
-
-      chunks.push(value);
-      received += value.byteLength;
-    }
-
-    if (received >= maxBytes && !truncated) {
-      truncated = true;
-      await reader.cancel().catch(() => {});
-    }
-  } finally {
-    reader.releaseLock();
-  }
-
-  const merged = new Uint8Array(received);
-  let offset = 0;
-  for (const chunk of chunks) {
-    merged.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-
-  return { text: new TextDecoder().decode(merged), truncated };
-}
+const LEGACY_FETCH_OPTIONS = {
+  mode: 'legacy_integrity' as const,
+  maxRedirects: 3,
+  timeoutMs: 10_000,
+  maxBytes: 120_000,
+  userAgent: 'Mobius-Integrity-Source-Auditor/0.1',
+};
 
 export async function auditPublicSource(rawUrl: string, purpose: SourceAuditPurpose = 'public_source_check'): Promise<SourceAuditResult> {
   const fetchedAt = new Date().toISOString();
-  const url = normalizeAllowedUrl(rawUrl);
-  if (!url) {
+  const validation = validateLegacyPublicUrl(rawUrl);
+  if (!validation.ok) {
     return {
       ok: false,
       url: rawUrl,
@@ -163,10 +76,17 @@ export async function auditPublicSource(rawUrl: string, purpose: SourceAuditPurp
     };
   }
 
+  const url = validation.url;
+
   try {
-    const { response, finalUrl, redirects } = await fetchPublicUrlWithRedirectValidation(url);
+    const fetched = await fetchPublicUrl(url.toString(), LEGACY_FETCH_OPTIONS);
+    if (!fetched.ok || !fetched.response || !fetched.finalUrl) {
+      throw new Error(fetched.error ?? 'source_audit_failed');
+    }
+
+    const { response, finalUrl, redirects } = fetched;
     const contentType = response.headers.get('content-type');
-    const limited = await readLimitedText(response);
+    const limited = await readLimitedResponseBody(response, LEGACY_FETCH_OPTIONS.maxBytes);
     const body = limited.text;
     const title = contentType?.includes('text/html') ? titleFromHtml(body) : null;
     const freshness = freshnessFrom(response.headers, body);
