@@ -24,6 +24,7 @@ import {
   SENTINEL_LLM_CREDENTIAL_CHAIN,
   SENTINEL_PASS_LABEL,
   SENTINEL_SERVICE_CREDENTIAL,
+  SENTINEL_DEFAULT_MODELS,
   type ReviewStepOutcome,
   type SentinelLaneResult,
 } from '@/lib/governance/sentinelReviewPolicy';
@@ -32,9 +33,9 @@ const NOW = '2026-08-23T01:30:00.000Z';
 
 function passLane(reviewer: 'AUREA' | 'ATLAS' | 'EVE'): SentinelLaneResult {
   const models = {
-    AUREA: 'openai/gpt-4o-mini',
-    ATLAS: 'anthropic/claude-sonnet-4',
-    EVE: 'anthropic/claude-sonnet-4',
+    AUREA: SENTINEL_DEFAULT_MODELS.AUREA,
+    ATLAS: SENTINEL_DEFAULT_MODELS.ATLAS,
+    EVE: SENTINEL_DEFAULT_MODELS.EVE,
   };
   return laneFromLegacyVerdict({
     reviewer,
@@ -80,7 +81,7 @@ describe('Sentinel Review degraded routing (C-411 JOB-4)', () => {
         kind: 'http_error',
         reviewer: 'EVE',
         provider: SENTINEL_GATEWAY_PROVIDER,
-        model: 'anthropic/claude-sonnet-4',
+        model: SENTINEL_DEFAULT_MODELS.ATLAS,
         independence: 'shared_provider',
         httpStatus: 402,
       },
@@ -100,7 +101,7 @@ describe('Sentinel Review degraded routing (C-411 JOB-4)', () => {
         kind: 'legacy_json',
         reviewer: 'EVE',
         provider: SENTINEL_GATEWAY_PROVIDER,
-        model: 'anthropic/claude-sonnet-4',
+        model: SENTINEL_DEFAULT_MODELS.ATLAS,
         independence: 'shared_provider',
         raw: '',
       },
@@ -304,7 +305,7 @@ describe('Sentinel Review degraded routing (C-411 JOB-4)', () => {
         kind: 'legacy_json',
         reviewer: 'EVE',
         provider: SENTINEL_GATEWAY_PROVIDER,
-        model: 'anthropic/claude-sonnet-4',
+        model: SENTINEL_DEFAULT_MODELS.ATLAS,
         independence: 'shared_provider',
         raw: JSON.stringify({ verdict: 'fail', blocking: 'civic-risk-finding' }),
       },
