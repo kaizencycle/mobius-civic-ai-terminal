@@ -79,8 +79,10 @@ export const SENTINEL_LLM_CREDENTIAL_CHAIN =
  */
 export const SENTINEL_DEFAULT_MODELS = {
   AUREA: 'openai/gpt-4o-mini',
-  ATLAS: 'anthropic/claude-sonnet-4',
-  EVE: 'google/gemini-2.5-flash',
+  // OpenRouter retired anthropic/claude-sonnet-4 (HTTP 404); 4.5+ remains in catalog.
+  ATLAS: 'anthropic/claude-sonnet-4.5',
+  // google/gemini-2.5-flash removed from OpenRouter; lite tier preserves vendor separation from ATLAS.
+  EVE: 'google/gemini-2.5-flash-lite',
   EVE_FALLBACK: 'openai/gpt-4o-mini',
 } as const;
 
