@@ -31,6 +31,7 @@ describe('Evidence Commons (C-408)', () => {
   it('broker client uses POST payload read, not query includePayload', () => {
     const src = readRepoFile('lib/evidence/brokerClient.ts');
     assert.match(src, /brokerReadPayload/);
+    assert.match(src, /brokerMockAcquire/);
     assert.match(src, /\/payload`/);
     assert.match(src, /degraded/);
     assert.match(src, /cache: 'no-store'/);
