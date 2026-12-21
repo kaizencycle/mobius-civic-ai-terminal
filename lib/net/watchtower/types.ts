@@ -52,6 +52,9 @@ export type GatewayError = {
   message: string;
   retrieved_at: string;
   sanitized_destination?: string;
+  error_code?: string;
+  provenance: string[];
+  egress_receipt: 'denied' | 'error' | 'none';
 };
 
 export type GatewayResult = GatewaySuccess | GatewayError;

@@ -114,17 +114,34 @@ function validateHostShape(hostname: string, mode: UrlValidationMode): UrlValida
   return null;
 }
 
+function rejectUnsafeUrlCharacters(raw: string): UrlValidationResult | null {
+  if (/[\u0000-\u001f\u007f\\]/.test(raw)) {
+    return { ok: false, code: 'unsafe_characters', message: 'URL contains disallowed control or escape characters.' };
+  }
+  if (/\s/.test(raw)) {
+    return { ok: false, code: 'unsafe_characters', message: 'URL must not contain whitespace.' };
+  }
+  return null;
+}
+
 export function validatePublicUrl(raw: string, mode: UrlValidationMode): UrlValidationResult {
   const trimmed = raw.trim();
   if (!trimmed) {
     return { ok: false, code: 'empty_url', message: 'URL is required.' };
   }
 
+  const unsafe = rejectUnsafeUrlCharacters(trimmed);
+  if (unsafe) return unsafe;
+
   let url: URL;
   try {
     url = new URL(trimmed);
   } catch {
     return { ok: false, code: 'invalid_url', message: 'URL could not be parsed.' };
+  }
+
+  if (url.href.includes('\\')) {
+    return { ok: false, code: 'unsafe_characters', message: 'URL must not contain backslashes.' };
   }
 
   const httpsOnly = mode === 'watchtower_strict';

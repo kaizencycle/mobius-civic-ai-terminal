@@ -9,7 +9,7 @@ Maps handoff reuse rows to PRs. **No production behavior change** until flags an
 | activation.ts | 3 | Pilot agents ATLAS, ZEUS, HERMES, ECHO only when enabled |
 | sweep / signals | 1–2 | Shared `public-retrieval-transport` where safe |
 | echo ingest | 2 | Dedup via broker resolve; no duplicate query per agent |
-| sourceAuditor | 1 | Refactor to shared transport; integrity route unchanged semantics |
+| sourceAuditor | 1 | No refactor — legacy integrity cron path unchanged when Watchtower off |
 | egress inventory | 1 | Gateway calls `recordEgress` with deny receipts |
 | badge protocol | 0, 3 | Proposed read grants; validate per run |
 | budget.ts | 4 | Reserve/settle + experiment counters |

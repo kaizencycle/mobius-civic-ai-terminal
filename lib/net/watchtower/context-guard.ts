@@ -1,5 +1,6 @@
 import type { WatchtowerContext } from './types';
-import { computeWatchtowerPolicyFingerprint, type WatchtowerRuntimeConfig } from './config';
+import { loadWatchtowerRuntimeConfig, computeWatchtowerPolicyFingerprint, type WatchtowerRuntimeConfig } from './config';
+import { configuredActiveGrantId, isGrantIdAllowlisted } from './grant-registry';
 
 export type ContextGuardResult =
   | { ok: true }
@@ -13,12 +14,33 @@ export function assertWatchtowerContext(
   if (!ctx.agentId?.trim() || !ctx.runId?.trim() || !ctx.cycle?.trim()) {
     return { ok: false, blocked: 'grant_invalid', message: 'Missing agent, run, or cycle.' };
   }
-  if (!ctx.grantId?.trim()) {
+  if (config.enabled && !config.dryRun) {
+    const activeGrant = configuredActiveGrantId();
+    if (!activeGrant) {
+      return {
+        ok: false,
+        blocked: 'grant_invalid',
+        message: 'WATCHTOWER_ACTIVE_GRANT_ID is not configured; pilot grants cannot authorize I/O.',
+      };
+    }
+    if (!ctx.grantId?.trim()) {
+      return { ok: false, blocked: 'grant_invalid', message: 'Missing grantId.' };
+    }
+    if (ctx.grantId !== activeGrant) {
+      return { ok: false, blocked: 'grant_invalid', message: 'Grant id does not match WATCHTOWER_ACTIVE_GRANT_ID.' };
+    }
+    if (!isGrantIdAllowlisted(ctx.grantId)) {
+      return { ok: false, blocked: 'grant_invalid', message: 'Grant id is not on the allowlisted pilot capability set.' };
+    }
+    if (!process.env.WATCHTOWER_POLICY_HASH?.trim()) {
+      return {
+        ok: false,
+        blocked: 'policy_hash_mismatch',
+        message: 'WATCHTOWER_POLICY_HASH must be set before live Watchtower I/O.',
+      };
+    }
+  } else if (!ctx.grantId?.trim()) {
     return { ok: false, blocked: 'grant_invalid', message: 'Missing grantId.' };
-  }
-  const activeGrant = process.env.WATCHTOWER_ACTIVE_GRANT_ID?.trim();
-  if (activeGrant && ctx.grantId !== activeGrant) {
-    return { ok: false, blocked: 'grant_invalid', message: 'Grant id does not match active pilot grant.' };
   }
 
   const expectedHash = config.policyHash ?? computeWatchtowerPolicyFingerprint(config);
@@ -42,4 +64,19 @@ export function assertWatchtowerContext(
   }
 
   return { ok: true };
+}
+
+export function assertLivePilotAuthorizationEnv(config = loadWatchtowerRuntimeConfig()): ContextGuardResult {
+  if (!config.enabled || config.dryRun) return { ok: true };
+  const fakeCtx: WatchtowerContext = {
+    agentId: 'mobius:agent:system',
+    runId: 'env-check',
+    cycle: 'C-532',
+    cycleObservedAt: new Date().toISOString(),
+    grantId: configuredActiveGrantId() ?? '',
+    policyHash: process.env.WATCHTOWER_POLICY_HASH?.trim() ?? '',
+    purpose: 'env_check',
+    deadlineMs: 30_000,
+  };
+  return assertWatchtowerContext(fakeCtx, config);
 }

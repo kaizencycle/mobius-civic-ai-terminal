@@ -12,7 +12,7 @@ import {
   loadWatchtowerRuntimeConfig,
   type WatchtowerRuntimeConfig,
 } from '@/lib/net/watchtower/config';
-import { assertWatchtowerContext } from '@/lib/net/watchtower/context-guard';
+import { assertLivePilotAuthorizationEnv, assertWatchtowerContext } from '@/lib/net/watchtower/context-guard';
 import { sanitizeUrlForLog, validateWatchtowerFetchUrl } from '@/lib/net/watchtower/url-policy';
 import type {
   GatewayError,
@@ -26,7 +26,12 @@ function gatewayError(
   tool: WebToolName,
   blocked: GatewayError['blocked'],
   message: string,
-  sanitizedDestination?: string,
+  options: {
+    sanitizedDestination?: string;
+    errorCode?: string;
+    provenance?: string[];
+    egressReceipt?: GatewayError['egress_receipt'];
+  } = {},
 ): GatewayError {
   return {
     ok: false,
@@ -34,14 +39,18 @@ function gatewayError(
     blocked,
     message,
     retrieved_at: new Date().toISOString(),
-    sanitized_destination: sanitizedDestination,
+    sanitized_destination: options.sanitizedDestination,
+    error_code: options.errorCode,
+    provenance: options.provenance ?? ['watchtower_gateway'],
+    egress_receipt: options.egressReceipt ?? 'none',
   };
 }
 
-function recordDeniedEgress(args: {
+function recordEgressOutcome(args: {
   ctx: WatchtowerContext;
   url: string;
   reason: string;
+  result: 'denied' | 'error';
 }): void {
   const { host, path } = safeDestination(args.url);
   const receipt: NetEgressReceipt = {
@@ -60,7 +69,7 @@ function recordDeniedEgress(args: {
     reason: args.reason,
     source_epicon: 'EPICON-C-532-WATCHTOWER-PHASE-I',
     derived_from: args.ctx.runId,
-    result: 'denied',
+    result: args.result,
     persistent_effect: 'none',
     duration_ms: 0,
   };
@@ -105,8 +114,13 @@ async function invokeWebFetch(
 
   const precheck = validateWatchtowerFetchUrl(parsed.url);
   if (!precheck.ok) {
-    recordDeniedEgress({ ctx, url: parsed.url, reason: precheck.code });
-    return gatewayError('web.fetch', 'url_policy_denied', precheck.message, parsed.url.split('?')[0]);
+    recordEgressOutcome({ ctx, url: parsed.url, reason: precheck.code, result: 'denied' });
+    return gatewayError('web.fetch', 'url_policy_denied', precheck.message, {
+      sanitizedDestination: parsed.url.split('?')[0],
+      errorCode: precheck.code,
+      provenance: ['watchtower_gateway', 'url_policy'],
+      egressReceipt: 'denied',
+    });
   }
 
   const sanitized = sanitizeUrlForLog(precheck.url);
@@ -130,7 +144,14 @@ async function invokeWebFetch(
       });
 
       if (!fetched.ok || !fetched.response || !fetched.finalUrl) {
-        return gatewayError('web.fetch', 'url_policy_denied', fetched.error ?? 'fetch_failed', sanitized);
+        const code = fetched.error ?? 'fetch_failed';
+        recordEgressOutcome({ ctx, url: sanitized, reason: code, result: 'error' });
+        return gatewayError('web.fetch', 'url_policy_denied', code, {
+          sanitizedDestination: sanitized,
+          errorCode: code,
+          provenance: ['watchtower_gateway', 'transport', `redirects:${fetched.redirects.length}`],
+          egressReceipt: 'error',
+        });
       }
 
       const limited = await readLimitedResponseBody(fetched.response, config.maxBodyBytes);
@@ -174,9 +195,20 @@ export function createInternetGateway(config: WatchtowerRuntimeConfig = loadWatc
         return gatewayError(name, 'dry_run', 'Watchtower dry-run: no external I/O.');
       }
 
+      const envAuth = assertLivePilotAuthorizationEnv(config);
+      if (!envAuth.ok) {
+        return gatewayError(name, envAuth.blocked, envAuth.message, {
+          provenance: ['watchtower_gateway', 'pilot_env'],
+          egressReceipt: 'none',
+        });
+      }
+
       const guard = assertWatchtowerContext(ctx, config);
       if (!guard.ok) {
-        return gatewayError(name, guard.blocked, guard.message);
+        return gatewayError(name, guard.blocked, guard.message, {
+          provenance: ['watchtower_gateway', 'context_guard'],
+          egressReceipt: 'none',
+        });
       }
 
       switch (name) {

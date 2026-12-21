@@ -96,7 +96,23 @@ describe('Watchtower gateway auth posture (T02)', () => {
     process.env = { ...ENV_SNAPSHOT };
   });
 
+  it('denies when active grant env is missing (fail closed)', async () => {
+    delete process.env.WATCHTOWER_ACTIVE_GRANT_ID;
+    delete process.env.WATCHTOWER_POLICY_HASH;
+    const gateway = createInternetGateway(loadWatchtowerRuntimeConfig());
+    const result = await gateway.invoke(baseContext(), 'web.fetch', {
+      url: 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson',
+    });
+    assert.equal(result.ok, false);
+    if (!result.ok) {
+      assert.equal(result.blocked, 'grant_invalid');
+      assert.ok(result.provenance.includes('pilot_env'));
+    }
+  });
+
   it('denies wrong grant before I/O', async () => {
+    process.env.WATCHTOWER_ACTIVE_GRANT_ID = 'CAP-C532-WATCHTOWER-ATLAS';
+    process.env.WATCHTOWER_POLICY_HASH = computeWatchtowerPolicyFingerprint(loadWatchtowerRuntimeConfig());
     const gateway = createInternetGateway(loadWatchtowerRuntimeConfig());
     const result = await gateway.invoke(
       baseContext({ grantId: 'CAP-WRONG' }),
@@ -108,6 +124,7 @@ describe('Watchtower gateway auth posture (T02)', () => {
   });
 
   it('denies policy hash mismatch when configured', async () => {
+    process.env.WATCHTOWER_ACTIVE_GRANT_ID = 'CAP-C532-WATCHTOWER-ATLAS';
     process.env.WATCHTOWER_POLICY_HASH = 'sha256:deadbeef';
     const gateway = createInternetGateway(loadWatchtowerRuntimeConfig());
     const result = await gateway.invoke(baseContext(), 'web.fetch', {
@@ -115,5 +132,25 @@ describe('Watchtower gateway auth posture (T02)', () => {
     });
     assert.equal(result.ok, false);
     if (!result.ok) assert.equal(result.blocked, 'policy_hash_mismatch');
+  });
+
+  it('records structured provenance on URL policy denial', async () => {
+    process.env.WATCHTOWER_ACTIVE_GRANT_ID = 'CAP-C532-WATCHTOWER-ATLAS';
+    process.env.WATCHTOWER_POLICY_HASH = computeWatchtowerPolicyFingerprint(loadWatchtowerRuntimeConfig());
+    const gateway = createInternetGateway(loadWatchtowerRuntimeConfig());
+    const result = await gateway.invoke(baseContext(), 'web.fetch', { url: 'https://example.com/' });
+    assert.equal(result.ok, false);
+    if (!result.ok) {
+      assert.equal(result.egress_receipt, 'denied');
+      assert.ok(result.error_code);
+      assert.ok(result.provenance.includes('url_policy'));
+    }
+  });
+});
+
+describe('Watchtower URL unsafe encodings (T04)', () => {
+  it('denies whitespace and backslashes in URL string', () => {
+    assert.equal(validateWatchtowerFetchUrl('https://earthquake.usgs.gov/ foo').ok, false);
+    assert.equal(validateWatchtowerFetchUrl('https://earthquake.usgs.gov\\@evil.example/').ok, false);
   });
 });
