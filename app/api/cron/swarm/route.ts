@@ -43,6 +43,7 @@ import {
   dailyLimitUsd,
 } from '@/lib/swarm/budget';
 import { resolveOperatorCycleId } from '@/lib/eve/resolve-operator-cycle';
+import { runWatchtowerSwarmDueLane } from '@/lib/net/watchtower/swarm-due-lane';
 
 const CREDIT_EXHAUSTED_KEY = 'swarm:credit-exhausted:ts';
 const CREDIT_EXHAUSTED_COOLDOWN_MS = 60 * 60 * 1000; // 1 hour
@@ -368,6 +369,17 @@ export async function GET(request: NextRequest) {
     `$${currentBudget.spentUsd.toFixed(4)} spent, ${totalMs}ms total`,
   );
 
+  const watchtowerDue = await runWatchtowerSwarmDueLane({
+    cycle,
+    swarmRunId: `swarm-${cycle}-${runStart}`,
+    activatedAgentSlugs: results.map((r) => r.agentId),
+  });
+  if (!watchtowerDue.skipped && watchtowerDue.processed > 0) {
+    log.info(
+      `[swarm] watchtower due lane @ ${cycle}: processed=${watchtowerDue.processed} dryRun=${watchtowerDue.dryRun}`,
+    );
+  }
+
   return NextResponse.json({
     ok: true,
     cycle,
@@ -394,5 +406,6 @@ export async function GET(request: NextRequest) {
       error: r.error,
     })),
     totalMs,
+    watchtowerDue,
   });
 }
