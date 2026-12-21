@@ -31,8 +31,8 @@ jobs:
       # (both were anthropic/claude-sonnet-4) — a single vendor incident could take
       # out both lanes whose disagreement matters most for civic-risk review.
       SENTINEL_AUREA_MODEL: ${{ vars.SENTINEL_AUREA_MODEL || 'openai/gpt-4o-mini' }}
-      SENTINEL_ATLAS_MODEL: ${{ vars.SENTINEL_ATLAS_MODEL || 'anthropic/claude-sonnet-4' }}
-      SENTINEL_EVE_MODEL: ${{ vars.SENTINEL_EVE_MODEL || 'google/gemini-2.5-flash' }}
+      SENTINEL_ATLAS_MODEL: ${{ vars.SENTINEL_ATLAS_MODEL || 'anthropic/claude-sonnet-4.5' }}
+      SENTINEL_EVE_MODEL: ${{ vars.SENTINEL_EVE_MODEL || 'google/gemini-2.5-flash-lite' }}
       SENTINEL_EVE_FALLBACK_MODEL: ${{ vars.SENTINEL_EVE_FALLBACK_MODEL || 'openai/gpt-4o-mini' }}
       MAX_DIFF_CHARS: "120000"
       MAX_PROMPT_CHARS: "200000"
