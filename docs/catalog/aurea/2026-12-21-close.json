@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-21T03:03:48Z",
+  "agent": "AUREA",
+  "cycle": "C-531",
+  "gi_final": 0.82,
+  "gi_mode": "green",
+  "gi_source": "unknown",
+  "gi_range_24h": {
+    "min": 0.64,
+    "max": 0.92
+  },
+  "overall_sentiment": 0.737,
+  "financial_score": 0.682,
+  "environ_score": 0.845,
+  "civic_score": 0.778,
+  "event_count_24h": 0,
+  "event_counts_by_type": {
+    "merge": 0,
+    "heartbeat": 0,
+    "catalog": 0,
+    "epicon": 0,
+    "zeus_verify": 0,
+    "eve_synthesis": 0,
+    "agent_journal": 0,
+    "unknown": 0
+  },
+  "model_provider": "gi_only",
+  "model_name": null,
+  "model_status": "skipped",
+  "synthesis": "Mobius closed the cycle in green posture with GI at 0.820. The ledger registered 0 events over the last 24 hours, though the feed is degraded by ledger_circuit_open, with the strongest visible signal in ENVIRON. ZEUS verification status is disputed, and the heartbeat trend is volatile. Forward signal: Watch whether environmental strength can hold against persistent governance and infrastructure pressure in the next cycle.",
+  "forward_signal": "Watch whether environmental strength can hold against persistent governance and infrastructure pressure in the next cycle.",
+  "zeus_status": "disputed",
+  "heartbeat_gi_trend": "volatile",
+  "anomalies": [
+    {
+      "source": "gaia-noaa-alerts",
+      "label": "NOAA active weather alerts",
+      "severity": "elevated"
+    },
+    {
+      "source": "gaia-usgs-water",
+      "label": "USGS water conditions",
+      "severity": "elevated"
+    },
+    {
+      "source": "themis-govtrack",
+      "label": "GovTrack legislation feed",
+      "severity": "elevated"
+    },
+    {
+      "source": "daedalus-cloudflare-radar",
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch"
+    }
+  ],
+  "quorum_attested": true
+}
