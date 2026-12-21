@@ -196,7 +196,11 @@ export async function brokerMockAcquire(
   }
 }
 
-export async function brokerSubmitCandidates(body: unknown): Promise<{ ok: boolean; degraded?: boolean; error?: string }> {
+type BrokerCandidateResponse = { ok?: boolean; error?: string; degraded?: boolean };
+
+export async function brokerSubmitCandidates(
+  body: unknown,
+): Promise<{ ok: boolean; degraded?: boolean; brokerReachable?: boolean; error?: string }> {
   try {
     const response = await fetch(`${brokerBaseUrl()}/v1/evidence/candidates`, {
       method: 'POST',
@@ -205,8 +209,29 @@ export async function brokerSubmitCandidates(body: unknown): Promise<{ ok: boole
       cache: 'no-store',
       signal: AbortSignal.timeout(8000),
     });
-    const payload = (await response.json()) as { ok?: boolean; error?: string };
-    return { ok: response.ok && Boolean(payload.ok), error: payload.error };
+    let payload: BrokerCandidateResponse = {};
+    try {
+      payload = (await response.json()) as BrokerCandidateResponse;
+    } catch {
+      const serverError = response.status >= 500;
+      return {
+        ok: false,
+        brokerReachable: !serverError,
+        degraded: serverError,
+        error: `broker_${response.status}`,
+      };
+    }
+    const serverError = response.status >= 500;
+    const flaggedDegraded = Boolean(payload.degraded) || serverError;
+    if (!response.ok || !payload.ok) {
+      return {
+        ok: false,
+        brokerReachable: !serverError,
+        degraded: flaggedDegraded,
+        error: payload.error ?? `broker_${response.status}`,
+      };
+    }
+    return { ok: true, brokerReachable: true, degraded: payload.degraded, error: payload.error };
   } catch (error) {
     return degraded(error instanceof Error ? error.message : 'broker_unreachable');
   }

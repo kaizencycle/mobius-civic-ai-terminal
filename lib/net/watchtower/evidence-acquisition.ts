@@ -179,15 +179,17 @@ function isSuccessfulHttpStatus(statusCode: number | null): boolean {
 
 function brokerUnreachableOutcome(
   step: string,
-  result: { ok: boolean; degraded?: boolean; error?: string },
+  result: { ok: boolean; degraded?: boolean; brokerReachable?: boolean; error?: string },
   extras: { decision?: EvidenceCacheDecision } = {},
 ): WatchtowerEvidenceOutcome {
-  const unreachable = Boolean(result.degraded);
+  const quarantined = Boolean(result.degraded) || result.brokerReachable === false;
+  const brokerReachable =
+    result.brokerReachable !== undefined ? result.brokerReachable : !Boolean(result.degraded);
   return {
     ok: false,
-    brokerReachable: !unreachable,
-    quarantined: unreachable,
-    degraded: result.degraded,
+    brokerReachable,
+    quarantined,
+    degraded: result.degraded ?? quarantined,
     reason: result.error ?? step,
     error: result.error,
     ...extras,
@@ -286,15 +288,16 @@ async function acquireFreshFromGateway(
   );
 
   const acquired = await deps.mockAcquire(preferredPacketId, acquireBody);
-  if (!acquired.ok || !acquired.packet?.packetId) {
-    const unreachable = Boolean(acquired.degraded) || acquired.brokerReachable === false;
+  const acquireQuarantined = Boolean(acquired.degraded) || acquired.brokerReachable === false;
+  if (acquireQuarantined || !acquired.ok || !acquired.packet?.packetId) {
     return {
       ok: false,
-      brokerReachable: acquired.brokerReachable ?? !unreachable,
-      quarantined: unreachable,
-      degraded: acquired.degraded ?? unreachable,
+      brokerReachable:
+        acquired.brokerReachable !== undefined ? acquired.brokerReachable : !acquireQuarantined,
+      quarantined: acquireQuarantined,
+      degraded: acquired.degraded ?? acquireQuarantined,
       decision,
-      reason: acquired.error ?? 'mock_acquire_failed',
+      reason: acquired.error ?? (acquireQuarantined ? 'mock_acquire_degraded' : 'mock_acquire_failed'),
       error: acquired.error,
     };
   }
