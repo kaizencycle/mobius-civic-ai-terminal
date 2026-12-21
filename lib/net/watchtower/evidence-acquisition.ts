@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 import { brokerMockAcquire, brokerResolve, brokerSubmitCandidates } from '@/lib/evidence/brokerClient';
 import type { EvidenceCacheDecision, EvidencePacket } from '@/lib/evidence/types';
 import { createInternetGateway } from '@/lib/net/public-retrieval';
-import { loadWatchtowerRuntimeConfig } from '@/lib/net/watchtower/config';
+import { loadWatchtowerRuntimeConfig, type WatchtowerRuntimeConfig } from '@/lib/net/watchtower/config';
+import { assertLivePilotAuthorizationEnv, assertWatchtowerContext } from '@/lib/net/watchtower/context-guard';
 import {
   buildEvidenceResolveBody,
   buildNormalizedUrlRequest,
@@ -31,7 +32,14 @@ export type WatchtowerEvidenceOutcome =
       brokerReachable: boolean;
       quarantined?: boolean;
       degraded?: boolean;
-      blocked?: 'watchtower_disabled' | 'url_policy_denied' | 'dry_run' | 'broker_decision_denied' | 'gateway_blocked';
+      blocked?:
+        | 'watchtower_disabled'
+        | 'url_policy_denied'
+        | 'dry_run'
+        | 'broker_decision_denied'
+        | 'gateway_blocked'
+        | 'context_denied'
+        | 'http_fetch_failed';
       decision?: EvidenceCacheDecision;
       reason: string;
       error?: string;
@@ -165,6 +173,54 @@ function reusedPacketId(packet: EvidencePacket | undefined): string | null {
   return packet?.packetId?.trim() ? packet.packetId : null;
 }
 
+function isSuccessfulHttpStatus(statusCode: number | null): boolean {
+  return statusCode != null && statusCode >= 200 && statusCode < 300;
+}
+
+function brokerUnreachableOutcome(
+  step: string,
+  result: { ok: boolean; degraded?: boolean; error?: string },
+  extras: { decision?: EvidenceCacheDecision } = {},
+): WatchtowerEvidenceOutcome {
+  const unreachable = Boolean(result.degraded);
+  return {
+    ok: false,
+    brokerReachable: !unreachable,
+    quarantined: unreachable,
+    degraded: result.degraded,
+    reason: result.error ?? step,
+    error: result.error,
+    ...extras,
+  };
+}
+
+function assertAcquisitionContext(
+  ctx: WatchtowerContext,
+  config: WatchtowerRuntimeConfig,
+): WatchtowerEvidenceOutcome | null {
+  const envAuth = assertLivePilotAuthorizationEnv(config);
+  if (!envAuth.ok) {
+    return {
+      ok: false,
+      brokerReachable: false,
+      blocked: 'context_denied',
+      reason: envAuth.message,
+      error: envAuth.blocked,
+    };
+  }
+  const guard = assertWatchtowerContext(ctx, config);
+  if (!guard.ok) {
+    return {
+      ok: false,
+      brokerReachable: false,
+      blocked: 'context_denied',
+      reason: guard.message,
+      error: guard.blocked,
+    };
+  }
+  return null;
+}
+
 async function acquireFreshFromGateway(
   ctx: WatchtowerContext,
   deps: WatchtowerEvidenceDeps,
@@ -196,6 +252,17 @@ async function acquireFreshFromGateway(
     };
   }
 
+  if (!isSuccessfulHttpStatus(gateway.status_code)) {
+    return {
+      ok: false,
+      brokerReachable: true,
+      blocked: 'http_fetch_failed',
+      decision,
+      reason: `Source returned HTTP ${gateway.status_code ?? 'unknown'}; evidence not recorded.`,
+      error: `http_${gateway.status_code ?? 'unknown'}`,
+    };
+  }
+
   const observation =
     input.observationHint?.trim() ||
     observationFromFetch(input.subject, gateway);
@@ -204,12 +271,7 @@ async function acquireFreshFromGateway(
   const candidate = candidateSubmission(ctx, normalized, input.subject, observation, gateway.retrieved_at);
   const candidateResult = await deps.submitCandidates(candidate);
   if (!candidateResult.ok) {
-    return {
-      ok: false,
-      brokerReachable: true,
-      reason: candidateResult.error ?? 'candidate_submission_failed',
-      error: candidateResult.error,
-    };
+    return brokerUnreachableOutcome('candidate_submission_failed', candidateResult, { decision });
   }
 
   const requestHashSeed = JSON.stringify(normalized);
@@ -225,11 +287,12 @@ async function acquireFreshFromGateway(
 
   const acquired = await deps.mockAcquire(preferredPacketId, acquireBody);
   if (!acquired.ok || !acquired.packet?.packetId) {
+    const unreachable = Boolean(acquired.degraded) || acquired.brokerReachable === false;
     return {
       ok: false,
-      brokerReachable: acquired.brokerReachable ?? true,
-      quarantined: acquired.degraded,
-      degraded: acquired.degraded,
+      brokerReachable: acquired.brokerReachable ?? !unreachable,
+      quarantined: unreachable,
+      degraded: acquired.degraded ?? unreachable,
       decision,
       reason: acquired.error ?? 'mock_acquire_failed',
       error: acquired.error,
@@ -270,6 +333,11 @@ export async function acquireWatchtowerUrlEvidence(
       blocked: 'watchtower_disabled',
       reason: 'Watchtower is disabled (WATCHTOWER_ENABLED=false).',
     };
+  }
+
+  const contextDenied = assertAcquisitionContext(ctx, config);
+  if (contextDenied) {
+    return contextDenied;
   }
 
   const normalized = buildNormalizedUrlRequest(input.url);

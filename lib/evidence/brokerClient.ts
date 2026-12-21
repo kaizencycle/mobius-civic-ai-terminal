@@ -177,12 +177,16 @@ export async function brokerMockAcquire(
       return {
         ok: false,
         brokerReachable: true,
+        degraded: payload.degraded,
+        simulated: payload.simulated,
+        packet: payload.packet,
         error: payload.error ?? `broker_${response.status}`,
       };
     }
     return {
       ok: Boolean(payload.ok),
       brokerReachable: true,
+      degraded: payload.degraded,
       simulated: payload.simulated,
       packet: payload.packet,
       error: payload.error,

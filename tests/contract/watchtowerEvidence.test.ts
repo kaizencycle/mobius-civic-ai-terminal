@@ -12,6 +12,7 @@ import {
   buildNormalizedUrlRequest,
   requesterAgentFromWatchtowerContext,
 } from '@/lib/net/watchtower/evidence-request';
+import { inferResourceFormat } from '@/lib/net/watchtower/source-registry';
 import type { WatchtowerContext } from '@/lib/net/watchtower/types';
 import type { EvidencePacket } from '@/lib/evidence/types';
 
@@ -67,6 +68,11 @@ describe('Watchtower evidence request normalization', () => {
     assert.equal(body.requesterAgent, 'ATLAS');
     assert.equal(body.request.providerId, 'earthquake.usgs.gov');
     assert.equal(requesterAgentFromWatchtowerContext(ctx), 'ATLAS');
+  });
+
+  it('does not treat arbitrary path substrings as RSS feeds', () => {
+    assert.equal(inferResourceFormat('/wiki/George_Washington'), 'bytes');
+    assert.equal(inferResourceFormat('/feed/v1.0/summary.rss'), 'feed');
   });
 });
 
@@ -227,8 +233,133 @@ describe('Watchtower Evidence Commons loop (T11–T12)', () => {
     assert.equal(gatewayCalls, 0);
   });
 
+  function enableLivePilotEnv(): void {
+    process.env.WATCHTOWER_ACTIVE_GRANT_ID = 'CAP-C532-WATCHTOWER-ATLAS';
+    process.env.WATCHTOWER_POLICY_HASH = computeWatchtowerPolicyFingerprint(loadWatchtowerRuntimeConfig());
+  }
+
+  it('rejects non-2xx gateway responses before evidence writes', async () => {
+    process.env.WATCHTOWER_DRY_RUN = 'false';
+    enableLivePilotEnv();
+    let submitCalls = 0;
+    const deps: WatchtowerEvidenceDeps = {
+      resolve: async () => ({
+        ok: true,
+        brokerReachable: true,
+        decision: 'NEW_ACQUISITION',
+        reason: 'miss',
+      }),
+      submitCandidates: async () => {
+        submitCalls += 1;
+        return { ok: true };
+      },
+      mockAcquire: async () => ({ ok: true, brokerReachable: true, packet: minimalPacket('x') }),
+      gatewayInvoke: async () => ({
+        ok: true,
+        tool: 'web.fetch',
+        status_code: 503,
+        final_url: USGS_URL,
+        content_type: 'text/plain',
+        retrieved_at: new Date().toISOString(),
+        cache: 'miss',
+        body_preview_bytes: 12,
+        truncated: false,
+        packet_ref: null,
+        content_hash: 'sha256:err',
+        provenance: [],
+        degraded: true,
+        warnings: [],
+      }),
+    };
+
+    const result = await acquireWatchtowerUrlEvidence(
+      baseContext(),
+      { url: USGS_URL, subject: 'USGS feed' },
+      deps,
+    );
+    assert.equal(result.ok, false);
+    if (result.ok) return;
+    assert.equal(result.blocked, 'http_fetch_failed');
+    assert.equal(submitCalls, 0);
+  });
+
+  it('quarantines when candidate submission hits degraded broker', async () => {
+    process.env.WATCHTOWER_DRY_RUN = 'false';
+    enableLivePilotEnv();
+    const deps: WatchtowerEvidenceDeps = {
+      resolve: async () => ({
+        ok: true,
+        brokerReachable: true,
+        decision: 'NEW_ACQUISITION',
+        reason: 'miss',
+      }),
+      submitCandidates: async () => ({ ok: false, degraded: true, error: 'broker_unreachable' }),
+      mockAcquire: async () => ({ ok: true, brokerReachable: true }),
+      gatewayInvoke: async () => ({
+        ok: true,
+        tool: 'web.fetch',
+        status_code: 200,
+        final_url: USGS_URL,
+        content_type: 'application/json',
+        retrieved_at: new Date().toISOString(),
+        cache: 'miss',
+        body_preview_bytes: 10,
+        truncated: false,
+        packet_ref: null,
+        content_hash: 'sha256:ok',
+        provenance: [],
+        degraded: false,
+        warnings: [],
+      }),
+    };
+
+    const result = await acquireWatchtowerUrlEvidence(
+      baseContext(),
+      { url: USGS_URL, subject: 'USGS feed' },
+      deps,
+    );
+    assert.equal(result.ok, false);
+    if (result.ok) return;
+    assert.equal(result.quarantined, true);
+    assert.equal(result.brokerReachable, false);
+  });
+
+  it('denies cache reuse when pilot context grant mismatches env', async () => {
+    process.env.WATCHTOWER_DRY_RUN = 'false';
+    enableLivePilotEnv();
+    const deps: WatchtowerEvidenceDeps = {
+      resolve: async () => ({
+        ok: true,
+        brokerReachable: true,
+        decision: 'FRESH_HIT',
+        packet: minimalPacket('MOB-CACHED'),
+      }),
+      submitCandidates: async () => ({ ok: true }),
+      mockAcquire: async () => ({ ok: true, brokerReachable: true }),
+      gatewayInvoke: async () => ({
+        ok: false,
+        tool: 'web.fetch',
+        blocked: 'dry_run',
+        message: 'n/a',
+        retrieved_at: new Date().toISOString(),
+        provenance: [],
+        egress_receipt: 'none',
+      }),
+    };
+
+    const result = await acquireWatchtowerUrlEvidence(
+      baseContext({ grantId: 'CAP-WRONG' }),
+      { url: USGS_URL, subject: 'USGS feed' },
+      deps,
+    );
+    assert.equal(result.ok, false);
+    if (result.ok) return;
+    assert.equal(result.blocked, 'context_denied');
+  });
+
   it('PR2: acquisition path submits WATCHTOWER candidate then FREE mock-acquire when dry-run off', async () => {
     process.env.WATCHTOWER_DRY_RUN = 'false';
+    enableLivePilotEnv();
     let submittedProducer: string | undefined;
     const deps: WatchtowerEvidenceDeps = {
       resolve: async () => ({

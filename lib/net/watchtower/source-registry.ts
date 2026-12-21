@@ -22,8 +22,10 @@ export function providerIdForHostname(hostname: string): string | null {
 export function inferResourceFormat(pathname: string): string {
   const path = pathname.toLowerCase();
   if (path.endsWith('.geojson') || path.includes('geojson')) return 'geojson';
-  if (path.endsWith('.json') || path.includes('/json')) return 'json';
+  if (path.endsWith('.json') || path.endsWith('.jsonld')) return 'json';
   if (path.endsWith('.xml')) return 'xml';
-  if (path.endsWith('.atom') || path.includes('rss')) return 'feed';
+  if (path.endsWith('.atom') || path.endsWith('.rss') || path.endsWith('/feed') || path.endsWith('/rss')) {
+    return 'feed';
+  }
   return 'bytes';
 }
