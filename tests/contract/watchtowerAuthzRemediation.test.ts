@@ -3,7 +3,7 @@
 import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { computeWatchtowerPolicyFingerprint, loadWatchtowerRuntimeConfig } from '@/lib/net/watchtower/config';
-import { assertWatchtowerContext } from '@/lib/net/watchtower/context-guard';
+import { assertLivePilotAuthorizationEnv, assertWatchtowerContext } from '@/lib/net/watchtower/context-guard';
 import type { WatchtowerContext } from '@/lib/net/watchtower/types';
 
 const ENV_SNAPSHOT = { ...process.env };
@@ -54,6 +54,15 @@ describe('Watchtower P0 policy fingerprint binding', () => {
     assert.equal(result.ok, false);
     if (result.ok) return;
     assert.equal(result.blocked, 'policy_hash_mismatch');
+  });
+
+  it('assertLivePilotAuthorizationEnv passes when active grant is Hermes (not Atlas probe)', () => {
+    const config = loadWatchtowerRuntimeConfig();
+    const fp = computeWatchtowerPolicyFingerprint(config);
+    process.env.WATCHTOWER_POLICY_HASH = fp;
+    process.env.WATCHTOWER_ACTIVE_GRANT_ID = 'CAP-C532-WATCHTOWER-HERMES';
+    const env = assertLivePilotAuthorizationEnv(config);
+    assert.equal(env.ok, true);
   });
 
   it('accepts live pilot when published hash and ctx match computed fingerprint', () => {

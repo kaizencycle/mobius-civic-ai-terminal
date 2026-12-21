@@ -118,16 +118,36 @@ export function assertWatchtowerContext(
 
 export function assertLivePilotAuthorizationEnv(config = loadWatchtowerRuntimeConfig()): ContextGuardResult {
   if (!config.enabled || config.dryRun) return { ok: true };
+
+  const activeGrant = configuredActiveGrantId();
+  if (!activeGrant) {
+    return {
+      ok: false,
+      blocked: 'grant_invalid',
+      message: 'WATCHTOWER_ACTIVE_GRANT_ID is not configured; pilot grants cannot authorize I/O.',
+    };
+  }
+  if (!isGrantIdAllowlisted(activeGrant)) {
+    return { ok: false, blocked: 'grant_invalid', message: 'WATCHTOWER_ACTIVE_GRANT_ID is not allowlisted.' };
+  }
+
   const runtimeFingerprint = computeWatchtowerPolicyFingerprint(config);
-  const fakeCtx: WatchtowerContext = {
-    agentId: 'mobius:agent:atlas',
-    runId: 'env-check',
-    cycle: 'C-532',
-    cycleObservedAt: new Date().toISOString(),
-    grantId: configuredActiveGrantId() ?? '',
-    policyHash: runtimeFingerprint,
-    purpose: 'env_check',
-    deadlineMs: 30_000,
-  };
-  return assertWatchtowerContext(fakeCtx, config);
+  const published = process.env.WATCHTOWER_POLICY_HASH?.trim();
+  if (!published) {
+    return {
+      ok: false,
+      blocked: 'policy_hash_mismatch',
+      message: 'WATCHTOWER_POLICY_HASH must be set before live Watchtower I/O.',
+    };
+  }
+  if (published !== runtimeFingerprint) {
+    return {
+      ok: false,
+      blocked: 'policy_hash_mismatch',
+      message:
+        'WATCHTOWER_POLICY_HASH must equal the computed runtime transport fingerprint (env cannot override policy).',
+    };
+  }
+
+  return { ok: true };
 }
