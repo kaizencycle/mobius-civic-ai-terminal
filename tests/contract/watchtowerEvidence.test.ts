@@ -369,6 +369,51 @@ describe('Watchtower Evidence Commons loop (T11–T12)', () => {
     assert.match(result.reason, /degraded/);
   });
 
+  it('quarantines when candidate submission returns ok with degraded flag', async () => {
+    process.env.WATCHTOWER_DRY_RUN = 'false';
+    enableLivePilotEnv();
+    let acquireCalls = 0;
+    const deps: WatchtowerEvidenceDeps = {
+      resolve: async () => ({
+        ok: true,
+        brokerReachable: true,
+        decision: 'NEW_ACQUISITION',
+        reason: 'miss',
+      }),
+      submitCandidates: async () => ({ ok: true, brokerReachable: true, degraded: true }),
+      mockAcquire: async () => {
+        acquireCalls += 1;
+        return { ok: true, brokerReachable: true, packet: minimalPacket('x') };
+      },
+      gatewayInvoke: async () => ({
+        ok: true,
+        tool: 'web.fetch',
+        status_code: 200,
+        final_url: USGS_URL,
+        content_type: 'application/json',
+        retrieved_at: new Date().toISOString(),
+        cache: 'miss',
+        body_preview_bytes: 10,
+        truncated: false,
+        packet_ref: null,
+        content_hash: 'sha256:ok',
+        provenance: [],
+        degraded: false,
+        warnings: [],
+      }),
+    };
+
+    const result = await acquireWatchtowerUrlEvidence(
+      baseContext(),
+      { url: USGS_URL, subject: 'USGS feed' },
+      deps,
+    );
+    assert.equal(result.ok, false);
+    if (result.ok) return;
+    assert.equal(result.quarantined, true);
+    assert.equal(acquireCalls, 0);
+  });
+
   it('quarantines when candidate submission hits degraded broker', async () => {
     process.env.WATCHTOWER_DRY_RUN = 'false';
     enableLivePilotEnv();

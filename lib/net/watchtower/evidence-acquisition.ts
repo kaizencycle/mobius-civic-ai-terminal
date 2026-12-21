@@ -272,8 +272,12 @@ async function acquireFreshFromGateway(
 
   const candidate = candidateSubmission(ctx, normalized, input.subject, observation, gateway.retrieved_at);
   const candidateResult = await deps.submitCandidates(candidate);
-  if (!candidateResult.ok) {
-    return brokerUnreachableOutcome('candidate_submission_failed', candidateResult, { decision });
+  if (!candidateResult.ok || candidateResult.degraded) {
+    return brokerUnreachableOutcome(
+      candidateResult.degraded ? 'candidate_submission_degraded' : 'candidate_submission_failed',
+      { ok: false, ...candidateResult },
+      { decision },
+    );
   }
 
   const requestHashSeed = JSON.stringify(normalized);

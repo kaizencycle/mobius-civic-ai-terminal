@@ -216,9 +216,9 @@ export async function brokerSubmitCandidates(
       const serverError = response.status >= 500;
       return {
         ok: false,
-        brokerReachable: !serverError,
-        degraded: serverError,
-        error: `broker_${response.status}`,
+        brokerReachable: serverError ? false : true,
+        degraded: true,
+        error: `broker_${response.status}_invalid_body`,
       };
     }
     const serverError = response.status >= 500;
