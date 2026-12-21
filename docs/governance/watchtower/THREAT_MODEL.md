@@ -31,7 +31,7 @@
 
 ## 3. Current gaps (pre–PR 1 baseline)
 
-1. **`sourceAuditor.ts`** allows `http:` and hostname-regex private blocking only — no DNS resolution pinning, no IPv6 mapped checks, no HTTPS-only, redirect limit 3 vs pilot 2.
+1. **Legacy integrity crawler** (`sourceAuditor.ts`) remains on the pre-Watchtower path when flags are off — Watchtower gateway uses stricter HTTPS/registry policy separately.
 2. **Global NET_EGRESS** observes but does not block disallowed destinations.
 3. **Swarm** has no tool loop — models cannot call curated retrieval yet (good for isolation, must stay bounded when added).
 4. **Budget module** increments after use — not atomic reserve/settle (PR 4).
