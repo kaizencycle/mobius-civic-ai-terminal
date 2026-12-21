@@ -1,0 +1,143 @@
+{
+  "schema_version": "0.1",
+  "intent_id": "EPICON-C-532-WATCHTOWER-PHASE-I",
+  "cycle": "C-532",
+  "title": "PROJECT WATCHTOWER — Phase I bounded public read pilot",
+  "purpose": "Enable auditable, bounded public internet retrieval for eligible scheduled observation agents during a 14-day pilot. Observation and evidence candidates only — no execution, ledger direct write, or paid search.",
+  "issuer": "mobius:human:michael-judan",
+  "issued_at": "2026-12-21T00:00:00.000Z",
+  "status": "PROPOSED_NOT_ACTIVE",
+  "execution_authority": false,
+  "ledger_direct_write": false,
+  "external_publish": false,
+  "paid_search": false,
+  "pilot_window": {
+    "starts_at": null,
+    "ends_at": null,
+    "duration_hours": 336,
+    "launch_cycle": null,
+    "note": "Custodian must set starts_at, ends_at, and launch_cycle before activation. Capability expires_at values below assume starts_at + 336h minimum (not calendar month-end)."
+  },
+  "policy": {
+    "policy_hash": null,
+    "source_mode": "registered_free_public_only",
+    "max_tool_rounds": 2,
+    "max_tool_calls_per_agent_run": 3,
+    "max_external_attempts_per_agent_run": 10,
+    "max_external_attempts_per_day": 120,
+    "max_external_attempts_experiment": 1680,
+    "max_concurrent_external_requests": 2,
+    "max_body_bytes": 120000,
+    "max_redirects": 2,
+    "max_request_ms": 8000,
+    "on_unknown_policy_budget_or_cycle": "deny"
+  },
+  "agents_pilot": [
+    "mobius:agent:atlas",
+    "mobius:agent:zeus",
+    "mobius:agent:hermes",
+    "mobius:agent:echo"
+  ],
+  "agents_deferred": [
+    "mobius:agent:eve",
+    "mobius:agent:jade",
+    "mobius:agent:aurea",
+    "mobius:agent:daedalus"
+  ],
+  "read_capabilities_proposed": [
+    {
+      "schema_version": "0.1",
+      "capability_id": "CAP-C532-WATCHTOWER-ATLAS",
+      "cycle": "C-532",
+      "agent_id": "mobius:agent:atlas",
+      "job_id": "EPICON-C-532-WATCHTOWER-PHASE-I",
+      "evidence_hash": "sha256:pending-custodian-binding",
+      "permitted_action": "observe_public_source",
+      "scope": [
+        "web.search",
+        "web.fetch",
+        "web.feed",
+        "web.api",
+        "source:usgs",
+        "source:nws",
+        "source:nasa-eonet",
+        "source:arxiv"
+      ],
+      "issued_at": "2026-12-21T00:00:00.000Z",
+      "expires_at": "2027-01-25T23:59:59.000Z",
+      "revoked": true,
+      "execution_authority": false
+    },
+    {
+      "schema_version": "0.1",
+      "capability_id": "CAP-C532-WATCHTOWER-HERMES",
+      "cycle": "C-532",
+      "agent_id": "mobius:agent:hermes",
+      "job_id": "EPICON-C-532-WATCHTOWER-PHASE-I",
+      "evidence_hash": "sha256:pending-custodian-binding",
+      "permitted_action": "observe_public_source",
+      "scope": [
+        "web.search",
+        "web.fetch",
+        "web.api",
+        "source:worldbank",
+        "source:federal-register",
+        "source:coingecko"
+      ],
+      "issued_at": "2026-12-21T00:00:00.000Z",
+      "expires_at": "2027-01-25T23:59:59.000Z",
+      "revoked": true,
+      "execution_authority": false
+    },
+    {
+      "schema_version": "0.1",
+      "capability_id": "CAP-C532-WATCHTOWER-ECHO",
+      "cycle": "C-532",
+      "agent_id": "mobius:agent:echo",
+      "job_id": "EPICON-C-532-WATCHTOWER-PHASE-I",
+      "evidence_hash": "sha256:pending-custodian-binding",
+      "permitted_action": "observe_public_source",
+      "scope": [
+        "web.search",
+        "web.feed",
+        "source:gdelt",
+        "source:govtrack",
+        "source:wikipedia-current-events"
+      ],
+      "issued_at": "2026-12-21T00:00:00.000Z",
+      "expires_at": "2027-01-25T23:59:59.000Z",
+      "revoked": true,
+      "execution_authority": false
+    },
+    {
+      "schema_version": "0.1",
+      "capability_id": "CAP-C532-WATCHTOWER-ZEUS",
+      "cycle": "C-532",
+      "agent_id": "mobius:agent:zeus",
+      "job_id": "EPICON-C-532-WATCHTOWER-PHASE-I",
+      "evidence_hash": "sha256:pending-custodian-binding",
+      "permitted_action": "challenge_public_source",
+      "scope": [
+        "web.verify",
+        "web.fetch",
+        "web.api",
+        "source:crossref",
+        "source:federal-register"
+      ],
+      "issued_at": "2026-12-21T00:00:00.000Z",
+      "expires_at": "2027-01-25T23:59:59.000Z",
+      "revoked": true,
+      "execution_authority": false
+    }
+  ],
+  "prohibited": [
+    "authorize_execution",
+    "mutate_production",
+    "ledger_direct_write",
+    "external_publish",
+    "paid_search",
+    "form_seal_unilaterally",
+    "mic_mint"
+  ],
+  "hash_binding_note": "policy_hash and evidence_hash must be set and signatures recorded before revocation is lifted."
+}
