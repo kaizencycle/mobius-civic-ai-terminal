@@ -275,7 +275,7 @@ async function acquireFreshFromGateway(
   if (!candidateResult.ok || candidateResult.degraded) {
     return brokerUnreachableOutcome(
       candidateResult.degraded ? 'candidate_submission_degraded' : 'candidate_submission_failed',
-      { ok: false, ...candidateResult },
+      { ...candidateResult, ok: false },
       { decision },
     );
   }
