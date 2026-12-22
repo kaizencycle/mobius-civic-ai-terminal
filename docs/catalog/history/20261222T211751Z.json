@@ -1,0 +1,23 @@
+{
+    "repo": "kaizencycle/mobius-civic-ai-terminal",
+    "generated_at": "2026-12-22T21:17:51Z",
+    "cycle": "C-533",
+    "stats": {
+        "total_commits": 13297,
+        "total_files": 4546,
+        "lines_of_code": 139342,
+        "api_routes": 237
+    },
+    "integrity": {
+        "gi": 0.78,
+        "mode": "yellow",
+        "terminal_status": "stressed"
+    },
+    "agents": {
+        "canonical_count": 8,
+        "micro_count": 4,
+        "micro_sources_total": 9
+    },
+    "recent_prs_merged": 6,
+    "deployment_state": "unknown"
+}
