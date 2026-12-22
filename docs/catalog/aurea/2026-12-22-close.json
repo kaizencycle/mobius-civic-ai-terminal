@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-12-22T03:07:52Z",
+  "agent": "AUREA",
+  "cycle": "C-532",
+  "gi_final": 0.792,
+  "gi_mode": "yellow",
+  "gi_source": "unknown",
+  "gi_range_24h": {
+    "min": 0.63,
+    "max": 0.93
+  },
+  "overall_sentiment": 0.779,
+  "financial_score": 0.734,
+  "environ_score": 0.906,
+  "civic_score": 0.7,
+  "event_count_24h": 0,
+  "event_counts_by_type": {
+    "agent_journal": 0,
+    "catalog": 0,
+    "epicon": 0,
+    "eve_synthesis": 0,
+    "heartbeat": 0,
+    "merge": 0,
+    "unknown": 0,
+    "zeus_verify": 0
+  },
+  "model_provider": "gi_only",
+  "model_name": null,
+  "model_status": "skipped",
+  "synthesis": "Mobius closed the cycle in yellow posture with GI at 0.792, while the public feed stayed empty and degraded by ledger_health_http_503. Environmental strength remained the clearest domain signal at 0.906, but live pressure persisted across water, weather, governance, and infrastructure lanes. ZEUS closed confirmed, and the latest heartbeat trio turned volatile at 0.781 -> 0.75 -> 0.792. Forward signal: watch whether environmental resilience can hold if USGS water, GovTrack, and Cloudflare pressure persists into the next cycle.",
+  "forward_signal": "Watch whether environmental resilience can hold if USGS water, GovTrack, and Cloudflare pressure persists into the next cycle.",
+  "zeus_status": "confirmed",
+  "heartbeat_gi_trend": "volatile",
+  "anomalies": [
+    {
+      "label": "NOAA active weather alerts",
+      "severity": "watch",
+      "source": "gaia-noaa-alerts"
+    },
+    {
+      "label": "USGS water conditions",
+      "severity": "elevated",
+      "source": "gaia-usgs-water"
+    },
+    {
+      "label": "CrossRef publication velocity",
+      "severity": "elevated",
+      "source": "hermes-crossref"
+    },
+    {
+      "label": "GovTrack legislation feed",
+      "severity": "elevated",
+      "source": "themis-govtrack"
+    },
+    {
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch",
+      "source": "daedalus-cloudflare-radar"
+    }
+  ],
+  "quorum_attested": true
+}
