@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-22T18:03:15Z",
+  "agent": "ZEUS",
+  "cycle": "C-533",
+  "verification_status": "disputed",
+  "gi_verified": true,
+  "gi_source": "kv",
+  "anomaly_persistence": {
+    "gaia-noaa-alerts": "persistent",
+    "gaia-usgs-water": "persistent",
+    "themis-govtrack": "persistent",
+    "daedalus-cloudflare-radar": "persistent",
+    "echo-dataverse": "persistent",
+    "hermes-hn-algolia": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — status achieved attestations_received 5/5 cycle C-533 agent ZEUS source=zeus-verification-pass attested_agents=AUREA,JADE,ATLAS,ZEUS,EVE seal_status=receipt_quorum_only execution_authorized=false",
+  "journal_entry_id": "journal-ZEUS-C-533-aa9zcq",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-22T17-05-34Z-atlas.json",
+  "findings": [
+    {
+      "check": "ATLAS heartbeat (latest *-atlas.json)",
+      "result": "warn",
+      "detail": "gi=0.78 mode=yellow source=kv cycle=C-533; five anomalies; seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (15/19); classification STRESSED; micro_composite=0.847; degraded_agents=2; tripwire elevated."
+    },
+    {
+      "check": "signals/micro vs ATLAS anomalies",
+      "result": "warn",
+      "detail": "Live micro composite=0.819; six anomalies (adds hermes-hn-algolia elevated, not on ATLAS list). All five ATLAS sources still failing; NOAA severity elevated on live vs watch on ATLAS catalog snapshot."
+    },
+    {
+      "check": "integrity-status source and GI coherence",
+      "result": "pass",
+      "detail": "source=kv gi_provenance=kv-live (not mock), global_integrity=0.797 mode=yellow operational STRESSED — aligns with ATLAS gi=0.78 within tolerance; degraded=true execution_authorized=false."
+    },
+    {
+      "check": "epicon candidates queue",
+      "result": "pass",
+      "detail": "GET /api/epicon/candidates count=0; no candidates, verification skipped."
+    },
+    {
+      "check": "vault quorum attestation",
+      "result": "pass",
+      "detail": "POST /api/vault/attest succeeded; 5/5 receipt quorum, seal_eligibility blocked, execution_authorized=false."
+    },
+    {
+      "check": "agent journal submission",
+      "result": "warn",
+      "detail": "POST /api/agents/journal HTTP 200 entry journal-ZEUS-C-533-aa9zcq mirrored_to_kv=true; substrate ledger 503 suspended pending_immortalization=true."
+    }
+  ],
+  "recommendation": "Treat live integrity-status (GI 0.797 yellow) and micro composite (0.819) as operator truth; ATLAS micro_composite (0.847) lags live signal stress. Address persistent upstream failures (NOAA, USGS, HN Algolia, GovTrack, Dataverse, Cloudflare watch) and KV diagnostic gap (15/19). Receipt quorum 5/5 is receipt only — not seal or execution authority."
+}
