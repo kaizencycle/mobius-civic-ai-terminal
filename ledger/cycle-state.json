@@ -4,18 +4,18 @@
   "source": "snapshot-lite+vault+manifest",
   "snapshot_schema_version": "MOBIUS_SNAPSHOT_LITE_1",
   "cycle": "C-534",
-  "as_of": "2026-12-23T10:53:03.753Z",
-  "fetched_at": "2026-12-23T10:53:03.760Z",
-  "gi": 0.72,
+  "as_of": "2026-12-23T17:42:47.940Z",
+  "fetched_at": "2026-12-23T17:42:47.947Z",
+  "gi": 0.766,
   "raw_integrity": null,
   "gi_floored": false,
   "mode": "yellow",
   "degraded": true,
   "gi_provenance": "live-compute",
-  "gi_verified": false,
+  "gi_verified": true,
   "gi_readings": {
     "snapshot_lite": {
-      "value": 0.72,
+      "value": 0.766,
       "field": "gi",
       "source": "snapshot-lite",
       "raw_integrity": null,
@@ -23,7 +23,7 @@
     },
     "memory_mode": null,
     "vault_dashboard": {
-      "value": 0.72,
+      "value": 0.766,
       "field": "gi_current",
       "source": "/api/vault/status"
     }
@@ -34,7 +34,7 @@
     "environment": "production"
   },
   "snapshot_meta": {
-    "total_ms": 41,
+    "total_ms": 35,
     "lane_ms": null
   },
   "counting_rules": {
@@ -50,7 +50,7 @@
       "cycle": "C-372",
       "sequence": 2
     },
-    "in_progress_mic": 10860.091557,
+    "in_progress_mic": 10877.368634,
     "in_progress_block": 612,
     "fountain_status": "locked",
     "sustain_cycles_met": false,
