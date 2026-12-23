@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-12-23T03:06:06Z",
+  "agent": "AUREA",
+  "cycle": "C-533",
+  "gi_final": 0.9,
+  "gi_mode": "green",
+  "gi_source": "kv",
+  "gi_range_24h": {
+    "min": 0.71,
+    "max": 0.92
+  },
+  "overall_sentiment": 0.688,
+  "financial_score": 0.631,
+  "environ_score": 0.861,
+  "civic_score": 0.7,
+  "event_count_24h": 0,
+  "event_counts_by_type": {
+    "merge": 0,
+    "heartbeat": 0,
+    "catalog": 0,
+    "epicon": 0,
+    "zeus_verify": 0,
+    "eve_synthesis": 0,
+    "agent_journal": 0,
+    "unknown": 0
+  },
+  "model_provider": "gi_only",
+  "model_name": null,
+  "model_status": "skipped",
+  "synthesis": "Mobius closed the cycle in green posture with GI at 0.9, while the public feed stayed empty and degraded by ledger_health_http_503. Environmental resilience remained the clearest domain signal at 0.861, but persistent faults in NOAA alerts, USGS water, GovTrack, Dataverse, and Cloudflare kept the live field stressed beneath the headline GI. ZEUS closed disputed, and the latest heartbeat trio turned volatile at 0.769 -> 0.775 -> 0.72. Forward signal: watch whether environmental and governance faults stay contained or begin to drag tomorrow's GI out of green.",
+  "forward_signal": "Watch whether environmental and governance faults stay contained or begin to drag tomorrow's GI out of green.",
+  "zeus_status": "disputed",
+  "heartbeat_gi_trend": "volatile",
+  "anomalies": [
+    {
+      "label": "NOAA active weather alerts",
+      "severity": "elevated",
+      "source": "gaia-noaa-alerts"
+    },
+    {
+      "label": "USGS water conditions",
+      "severity": "elevated",
+      "source": "gaia-usgs-water"
+    },
+    {
+      "label": "GovTrack legislation feed",
+      "severity": "elevated",
+      "source": "themis-govtrack"
+    },
+    {
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch",
+      "source": "daedalus-cloudflare-radar"
+    },
+    {
+      "label": "Harvard Dataverse research health",
+      "severity": "elevated",
+      "source": "echo-dataverse"
+    }
+  ],
+  "quorum_attested": true
+}
