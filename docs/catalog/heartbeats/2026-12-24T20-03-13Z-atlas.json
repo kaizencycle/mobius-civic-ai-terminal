@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-24T20:03:13Z",
+  "agent": "ATLAS",
+  "cycle": "C-535",
+  "gi": 0.9,
+  "mode": "green",
+  "source": "cached",
+  "anomalies": [
+    {
+      "source": "gaia-noaa-alerts",
+      "label": "NOAA active weather alerts",
+      "severity": "elevated"
+    },
+    {
+      "source": "gaia-nasa-eonet",
+      "label": "NASA EONET natural events",
+      "severity": "elevated"
+    },
+    {
+      "source": "gaia-usgs-water",
+      "label": "USGS water conditions",
+      "severity": "elevated"
+    },
+    {
+      "source": "hermes-crossref",
+      "label": "CrossRef publication velocity",
+      "severity": "elevated"
+    },
+    {
+      "source": "themis-govtrack",
+      "label": "GovTrack legislation feed",
+      "severity": "elevated"
+    },
+    {
+      "source": "echo-dataverse",
+      "label": "Harvard Dataverse research health",
+      "severity": "elevated"
+    }
+  ],
+  "kv_keys": {
+    "ok": true,
+    "available": true,
+    "configured": true,
+    "kv_continuity_ok": true,
+    "kv_continuity_extended_ok": true,
+    "kv_diagnostic_ok": false,
+    "kv_keys_ok": true,
+    "kv_keys_all_ok": false,
+    "continuity_present": 3,
+    "continuity_required": 3,
+    "continuity_extended_present": 4,
+    "continuity_extended_required": 4,
+    "diagnostic_present": 18,
+    "diagnostic_required": 19
+  },
+  "seed_attempted": true,
+  "seed_result": "200 OK",
+  "sustain_eligible": true,
+  "classification": "STRESSED",
+  "terminal_status": "nominal",
+  "tripwire_state": "unknown",
+  "degraded_agents": 3,
+  "micro_composite": 0.787,
+  "journal_entry_id": "journal-ATLAS-C-535-3ce94h"
+}
