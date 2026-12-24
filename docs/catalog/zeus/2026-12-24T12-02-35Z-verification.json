@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-24T12:02:35Z",
+  "agent": "ZEUS",
+  "cycle": "C-535",
+  "verification_status": "disputed",
+  "gi_verified": false,
+  "gi_source": "kv",
+  "anomaly_persistence": {
+    "gaia-noaa-alerts": "persistent",
+    "gaia-usgs-water": "persistent",
+    "hermes-crossref": "persistent",
+    "themis-govtrack": "persistent",
+    "daedalus-cloudflare-radar": "persistent",
+    "echo-dataverse": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — status achieved attestations_received 5/5 cycle C-535 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only seal_eligibility=blocked execution_authorized=false",
+  "journal_entry_id": "journal-ZEUS-C-535-ifwg6r",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-24T11-03-21Z-atlas.json",
+  "findings": [
+    {
+      "check": "ATLAS heartbeat (latest *-atlas.json)",
+      "result": "warn",
+      "detail": "gi=0.82 mode=green source=cached cycle=C-535; six catalog anomalies; seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (15/19); classification STRESSED; micro_composite=0.828; terminal_status=nominal; tripwire unknown; degraded_agents=2."
+    },
+    {
+      "check": "signals/micro vs ATLAS anomalies",
+      "result": "pass",
+      "detail": "Live micro composite=0.828 matches ATLAS micro_composite; anomaly_count=6 with identical sources and severities (all still elevated/watch)."
+    },
+    {
+      "check": "integrity-status source and GI coherence",
+      "result": "fail",
+      "detail": "source=kv gi_provenance=kv-live (not mock), global_integrity=0.747 mode=yellow — diverges from ATLAS cached gi=0.82 mode=green; operational_classification STRESSED; terminal_status=stressed; tripwire_state unknown; sustain_eligible=false; execution_authorized=false."
+    },
+    {
+      "check": "epicon candidates queue",
+      "result": "pass",
+      "detail": "GET /api/epicon/candidates count=0; no candidates, verification skipped."
+    },
+    {
+      "check": "vault quorum attestation",
+      "result": "pass",
+      "detail": "POST /api/vault/attest succeeded; 5/5 receipt quorum, seal_eligibility blocked, execution_authorized=false."
+    },
+    {
+      "check": "agent journal submission",
+      "result": "warn",
+      "detail": "POST /api/agents/journal HTTP 200 entry journal-ZEUS-C-535-ifwg6r mirrored_to_kv=true; substrate ledger 503 suspended pending_immortalization=true."
+    }
+  ],
+  "recommendation": "Treat ATLAS green/GI 0.82 as stale relative to kv-live integrity-status (0.747/yellow). Honor execution_authorized=false. Close KV diagnostic gap (15/19). Six external instrument lanes remain persistent elevated/watch. Receipt quorum 5/5 is receipt only — not seal or execution authority."
+}
