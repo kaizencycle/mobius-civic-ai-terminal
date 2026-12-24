@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-24T03:05:36.087Z",
+  "agent": "AUREA",
+  "cycle": "C-534",
+  "gi_final": 0.64,
+  "gi_mode": "yellow",
+  "gi_source": "kv",
+  "gi_range_24h": {
+    "min": 0.63,
+    "max": 0.92
+  },
+  "overall_sentiment": 0.729,
+  "financial_score": 0.733,
+  "environ_score": 0.901,
+  "civic_score": 0.7,
+  "event_count_24h": 0,
+  "event_counts_by_type": {
+    "merge": 0,
+    "heartbeat": 0,
+    "catalog": 0,
+    "epicon": 0,
+    "zeus_verify": 0,
+    "eve_synthesis": 0,
+    "agent_journal": 0,
+    "unknown": 0
+  },
+  "model_provider": "gi_only",
+  "model_name": null,
+  "model_status": "skipped",
+  "synthesis": "Mobius closed the cycle in yellow posture with GI at 0.64. The ledger registered 0 events over the last 24 hours, and the strongest visible signal remained ENVIRON at 0.901 and the public feed remained degraded by ledger_circuit_open. ZEUS verification status is confirmed, and the heartbeat trend is rising. Forward signal: watch whether the rising heartbeat sequence can lift live GI out of yellow without renewed environmental drift in the next cycle.",
+  "forward_signal": "Watch whether the rising heartbeat sequence can lift live GI out of yellow without renewed environmental drift in the next cycle.",
+  "zeus_status": "confirmed",
+  "heartbeat_gi_trend": "rising",
+  "anomalies": [],
+  "quorum_attested": true
+}
