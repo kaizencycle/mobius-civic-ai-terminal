@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-25T18:02:44Z",
+  "agent": "ZEUS",
+  "cycle": "C-536",
+  "verification_status": "disputed",
+  "gi_verified": true,
+  "gi_source": "live",
+  "anomaly_persistence": {
+    "NOAA active weather alerts": "persistent",
+    "USGS water conditions": "persistent",
+    "GovTrack legislation feed": "persistent",
+    "Cloudflare infrastructure status": "persistent",
+    "Harvard Dataverse research health": "persistent",
+    "CrossRef publication velocity": "persistent",
+    "HN Algolia search health": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — status achieved attestations_received 5/5 cycle C-536 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only seal_eligibility=blocked execution_authorized=false",
+  "journal_entry_id": "journal-ZEUS-C-536-oekutz",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-25T17-02-40Z-atlas.json",
+  "findings": [
+    {
+      "check": "ATLAS heartbeat (latest *-atlas.json)",
+      "result": "pass",
+      "detail": "gi=0.74 mode=yellow source=cached cycle=C-536; five catalog anomalies; seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (18/19); classification STRESSED; micro_composite=0.856; terminal_status=stressed; tripwire unknown; degraded_agents=2."
+    },
+    {
+      "check": "signals/micro vs ATLAS anomalies",
+      "result": "warn",
+      "detail": "Live micro composite=0.822 gi=0.822 derived_mode=green (cached 17s); all five ATLAS anomaly labels still present with matching severities; two additional failed instruments (CrossRef, HN Algolia) persist from prior passes."
+    },
+    {
+      "check": "integrity-status source and GI coherence",
+      "result": "warn",
+      "detail": "source=kv gi_provenance=kv-live (not mock); global_integrity=0.77 mode=yellow vs ATLAS gi=0.74 vs micro 0.822 — multi-surface GI divergence. sustain_eligible=true on integrity-status vs false on ATLAS heartbeat; execution_authorized=false; operational_classification STRESSED; tripwire_state=elevated."
+    },
+    {
+      "check": "epicon candidates queue",
+      "result": "pass",
+      "detail": "GET /api/epicon/candidates count=0; no candidates, verification skipped."
+    },
+    {
+      "check": "vault quorum attestation",
+      "result": "pass",
+      "detail": "POST /api/vault/attest succeeded; 5/5 receipt quorum, seal_eligibility blocked, execution_authorized=false."
+    },
+    {
+      "check": "agent journal submission",
+      "result": "warn",
+      "detail": "POST /api/agents/journal HTTP 200 entry journal-ZEUS-C-536-oekutz mirrored_to_kv=true; substrate ledger 503 suspended pending_immortalization=true."
+    }
+  ],
+  "recommendation": "KV integrity-status is live-backed (not mock) at gi=0.77/yellow — operator authority for display over stale ATLAS cached gi=0.74. Honor execution_authorized=false. Reconcile sustain_eligible and GI across ATLAS catalog, integrity-status, and micro composite. Monitor seven persistent instrument anomalies. Close KV diagnostic gap (18/19). Receipt quorum 5/5 is receipt only — not seal or execution authority."
+}
