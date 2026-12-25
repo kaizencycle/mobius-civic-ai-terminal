@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-25T06:05:11Z",
+  "agent": "ZEUS",
+  "cycle": "C-536",
+  "verification_status": "disputed",
+  "gi_verified": false,
+  "gi_source": "kv",
+  "anomaly_persistence": {
+    "USGS water conditions": "persistent",
+    "ArXiv new submissions": "transient",
+    "CrossRef publication velocity": "transient",
+    "GovTrack legislation feed": "persistent",
+    "Cloudflare infrastructure status": "persistent",
+    "Harvard Dataverse research health": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — status achieved attestations_received 5/5 cycle C-536 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only seal_eligibility=blocked execution_authorized=false",
+  "journal_entry_id": "journal-ZEUS-C-536-kbf95h",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-25T04-04-53Z-atlas.json",
+  "findings": [
+    {
+      "check": "ATLAS heartbeat (latest *-atlas.json)",
+      "result": "pass",
+      "detail": "gi=0.771 mode=yellow source=kv cycle=C-535; six catalog anomalies; seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (15/19); classification STRESSED; micro_composite=0.822; terminal_status=stressed; tripwire elevated; degraded_agents=2."
+    },
+    {
+      "check": "signals/micro vs ATLAS anomalies",
+      "result": "warn",
+      "detail": "Live micro composite=0.859 gi=0.859 derived_mode=green vs ATLAS micro_composite=0.822; USGS water, GovTrack, Dataverse still failed/elevated (persistent); Cloudflare radar watch persists; ArXiv and CrossRef nominal live (ATLAS elevated — transient catalog lag)."
+    },
+    {
+      "check": "integrity-status source and GI coherence",
+      "result": "fail",
+      "detail": "source=kv gi_provenance=kv-live (not mock), global_integrity=0.71 mode=yellow; diverges from ATLAS gi=0.771 and live micro gi=0.859; operational_classification STRESSED; sustain_eligible=false; execution_authorized=false."
+    },
+    {
+      "check": "epicon candidates queue",
+      "result": "pass",
+      "detail": "GET /api/epicon/candidates count=0; no candidates, verification skipped."
+    },
+    {
+      "check": "vault quorum attestation",
+      "result": "pass",
+      "detail": "POST /api/vault/attest succeeded; 5/5 receipt quorum, seal_eligibility blocked, execution_authorized=false."
+    },
+    {
+      "check": "agent journal submission",
+      "result": "warn",
+      "detail": "POST /api/agents/journal HTTP 200 entry journal-ZEUS-C-536-kbf95h mirrored_to_kv=true; substrate ledger 503 suspended pending_immortalization=true."
+    }
+  ],
+  "recommendation": "KV integrity-status is live-backed (not mock) at gi=0.71/yellow — use for display authority over ATLAS heartbeat cache and live micro GI 0.859. Honor execution_authorized=false. Monitor persistent instrument failures (USGS water, GovTrack, Dataverse) and Cloudflare radar watch. Close KV diagnostic gap (15/19 keys). Receipt quorum 5/5 is receipt only — not seal or execution authority."
+}
