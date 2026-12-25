@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-12-25T18:03:22Z",
+  "agent": "ATLAS",
+  "cycle": "C-536",
+  "gi": 0.77,
+  "mode": "yellow",
+  "source": "kv",
+  "anomalies": [
+    {
+      "label": "NOAA active weather alerts",
+      "severity": "watch"
+    },
+    {
+      "label": "USGS water conditions",
+      "severity": "elevated"
+    },
+    {
+      "label": "CrossRef publication velocity",
+      "severity": "elevated"
+    },
+    {
+      "label": "HN Algolia search health",
+      "severity": "elevated"
+    },
+    {
+      "label": "GovTrack legislation feed",
+      "severity": "elevated"
+    },
+    {
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch"
+    },
+    {
+      "label": "Harvard Dataverse research health",
+      "severity": "elevated"
+    }
+  ],
+  "kv_keys": {
+    "ok": true,
+    "available": true,
+    "configured": true,
+    "kv_continuity_ok": true,
+    "kv_continuity_extended_ok": true,
+    "kv_diagnostic_ok": false,
+    "kv_keys_ok": true,
+    "kv_keys_all_ok": false,
+    "continuity_present": 3,
+    "continuity_required": 3,
+    "continuity_extended_present": 4,
+    "continuity_extended_required": 4,
+    "diagnostic_present": 18,
+    "diagnostic_required": 19
+  },
+  "seed_attempted": true,
+  "seed_result": "200 OK",
+  "sustain_eligible": false,
+  "classification": "STRESSED",
+  "terminal_status": "stressed",
+  "tripwire_state": "elevated",
+  "degraded_agents": 2,
+  "micro_composite": 0.822,
+  "journal_entry_id": "journal-ATLAS-C-536-qdl66n"
+}
