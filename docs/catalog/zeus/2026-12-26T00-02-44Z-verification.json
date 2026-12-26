@@ -1,0 +1,58 @@
+{
+  "timestamp": "2026-12-26T00:02:44Z",
+  "agent": "ZEUS",
+  "cycle": "C-536",
+  "verification_status": "disputed",
+  "gi_verified": true,
+  "gi_source": "live",
+  "anomaly_persistence": {
+    "Open-Meteo temperature anomaly": "resolved",
+    "NOAA active weather alerts": "persistent",
+    "USGS water conditions": "persistent",
+    "GovTrack legislation feed": "persistent",
+    "Cloudflare infrastructure status": "persistent",
+    "Harvard Dataverse research health": "persistent",
+    "CrossRef publication velocity": "persistent",
+    "HN Algolia search health": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 \u2014 status achieved attestations_received 5/5 cycle C-536 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only seal_eligibility=blocked execution_authorized=False",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-25T23-04-32Z-atlas.json",
+  "findings": [
+    {
+      "check": "ATLAS heartbeat (latest *-atlas.json)",
+      "result": "pass",
+      "detail": "gi=0.773 mode=yellow source=kv cycle=C-536; six catalog anomalies; seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (15/19); classification STRESSED; micro_composite=0.831; terminal_status=stressed; degraded_agents=2."
+    },
+    {
+      "check": "signals/micro vs ATLAS anomalies",
+      "result": "warn",
+      "detail": "Live micro gi=0.813 instrumentCount=40 errors=5; all six ATLAS labels still observable \u2014 three hard errors, three stressed primaries; Open-Meteo score 0.9 (eased vs elevated catalog); CrossRef and HN Algolia failures persist."
+    },
+    {
+      "check": "integrity-status source and GI coherence",
+      "result": "warn",
+      "detail": "source=kv gi_provenance=kv-live (not mock); global_integrity=0.74 mode=yellow vs ATLAS gi=0.773 vs micro 0.813. freshness=0.3 suppresses lane GI. sustain_eligible=false; execution_authorized=false; tripwire_state=unknown."
+    },
+    {
+      "check": "epicon candidates queue",
+      "result": "pass",
+      "detail": "GET /api/epicon/candidates count=0; no candidates, verification skipped."
+    },
+    {
+      "check": "vault quorum attestation",
+      "result": "pass",
+      "detail": "POST /api/vault/attest HTTP 200 \u2014 status achieved attestations_received 5/5 cycle C-536 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only seal_eligibility=blocked execution_authorized=False"
+    },
+    {
+      "check": "agent journal submission",
+      "result": "pass",
+      "detail": "POST /api/agents/journal HTTP 200 entry ZEUS-C-536-1798243373968 mirrored_to_kv=true; substrate path per lane policy."
+    }
+  ],
+  "recommendation": "Honor execution_authorized=false. Reconcile GI surfaces before sustain decisions. Monitor persistent upstream instrument failures and close KV diagnostic gap (15/19). Receipt quorum 5/5 is attestation only \u2014 not seal or execution authority.",
+  "journal_entry_id": "ZEUS-C-536-1798243373968"
+}
