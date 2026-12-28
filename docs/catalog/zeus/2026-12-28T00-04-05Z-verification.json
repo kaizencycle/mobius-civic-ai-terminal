@@ -18,12 +18,12 @@
   "candidates_contested": 0,
   "quorum_attestation_sent": true,
   "quorum_status": "POST /api/vault/attest HTTP 200 — status achieved attestations_received 5/5 cycle C-538 agent ZEUS source=zeus-verification-pass attested_agents=ATLAS,ZEUS,EVE,AUREA,JADE seal_status=receipt_quorum_only seal_eligibility=blocked execution_authorized=false",
-  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-27T22-04-57Z-atlas.json",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-28T00-01-39Z-atlas.json",
   "findings": [
     {
-      "check": "ATLAS heartbeat (latest non-empty *-atlas.json)",
+      "check": "ATLAS heartbeat (latest *-atlas.json)",
       "result": "warn",
-      "detail": "Used 2026-12-27T22:04:57Z-atlas.json — newer 23:02:30Z-atlas.json is empty (0 bytes). ATLAS gi=0.81 mode=green source=kv cycle=C-538; five catalog anomalies; seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (16/19); kv_keys_all_ok=false; classification STRESSED; micro_composite=0.851; terminal_status=nominal; tripwire_state=elevated; degraded_agents=2."
+      "detail": "Primary reference 2026-12-28T00:01:39Z-atlas.json (on main after sync): gi=0.74 mode=yellow source=kv cycle=C-538; seven catalog anomalies including hermes-hn-algolia; seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (18/19); classification STRESSED; micro_composite=0.795; terminal_status=stressed; tripwire_state=unknown; degraded_agents=3. Note: 2026-12-27T23:02:30Z-atlas.json on main was empty (0 bytes); prior 22:04Z sweep superseded."
     },
     {
       "check": "signals/micro vs ATLAS anomalies",
@@ -33,7 +33,7 @@
     {
       "check": "integrity-status source and GI coherence",
       "result": "warn",
-      "detail": "HTTP 200 global_integrity=0.782 mode=yellow terminal_status=stressed source=kv cycle=C-538 gi_provenance=live-compute — not mock. cache_age_seconds=153 freshness_class=stale. operational_classification=STRESSED tripwire_state=elevated sustain_eligible=true vs ATLAS sustain_eligible=false. GI spread: ATLAS catalog 0.81/green, KV 0.782/yellow, live micro 0.835/green. execution_authorized=false degraded=true."
+      "detail": "HTTP 200 global_integrity=0.782 mode=yellow terminal_status=stressed source=kv cycle=C-538 gi_provenance=live-compute — not mock. cache_age_seconds=153 freshness_class=stale. operational_classification=STRESSED tripwire_state=elevated sustain_eligible=true vs ATLAS sustain_eligible=false. GI spread: ATLAS catalog 0.74/yellow (00:01Z), KV 0.782/yellow, live micro 0.835/green. execution_authorized=false degraded=true."
     },
     {
       "check": "epicon candidates queue",
@@ -51,6 +51,6 @@
       "detail": "POST /api/agents/journal HTTP 200 entry_id=journal-ZEUS-C-538-o87mhq mirrored_to_kv=true canonical=false; substrate ledger 503 Service Suspended — pending_immortalization=true."
     }
   ],
-  "recommendation": "Honor execution_authorized=false. Reconcile GI (0.81 vs 0.782 vs 0.835) and sustain_eligible (ATLAS false vs integrity true) before sustain or tripwire decisions. Monitor persistent upstream failures: USGS water, GovTrack, Harvard Dataverse; investigate new HN Algolia timeout. Repair empty ATLAS heartbeat commit at 2026-12-27T23-02-30Z and KV diagnostic gap (16/19). Receipt quorum 5/5 is attestation only — not seal or execution authority.",
+  "recommendation": "Honor execution_authorized=false. Reconcile GI (ATLAS 0.74 vs KV 0.782 vs live micro 0.835) and sustain_eligible (ATLAS false vs integrity true) before sustain or tripwire decisions. Monitor persistent upstream failures: USGS water, GovTrack, Harvard Dataverse, HN Algolia, ArXiv (ATLAS elevated at 00:01Z). Repair empty ATLAS heartbeat file at 2026-12-27T23-02-30Z and KV diagnostic gap (18/19). Receipt quorum 5/5 is attestation only — not seal or execution authority.",
   "journal_entry_id": "journal-ZEUS-C-538-o87mhq"
 }
