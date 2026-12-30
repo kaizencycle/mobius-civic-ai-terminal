@@ -4,8 +4,8 @@
 
 - **Cycle:** `C-541`
 - **GI:** `0.92` · **mode:** `green` · ⚠️ degraded
-- **Provenance:** `live-compute` (verified)
-- **Pulse fetched:** `2026-12-30T07:23:16.137Z`
+- **Provenance:** `live-compute` (unverified)
+- **Pulse fetched:** `2026-12-30T15:25:09.080Z`
 - **Deployment:** `7c4dc79fd99a` (production)
 - **Reserve hot (raw):** `360` · **cold manifest:** `194` · **gap (raw−cold):** `166`
 - **Chain tip:** `seal-C-372-002` (seq `2`)
