@@ -1,0 +1,85 @@
+{
+  "timestamp": "2026-12-31T03:07:22.269655Z",
+  "agent": "AUREA",
+  "cycle": "C-541",
+  "gi_final": 0.75,
+  "gi_mode": "yellow",
+  "gi_source": "kv",
+  "gi_range_24h": {
+    "min": 0.64,
+    "max": 0.92
+  },
+  "overall_sentiment": 0.724,
+  "financial_score": 0.592,
+  "environ_score": 0.877,
+  "civic_score": 0.7,
+  "event_count_24h": 0,
+  "event_counts_by_type": {
+    "merge": 0,
+    "heartbeat": 0,
+    "catalog": 0,
+    "epicon": 0,
+    "zeus_verify": 0,
+    "eve_synthesis": 0,
+    "agent_journal": 0,
+    "unknown": 0
+  },
+  "model_provider": "gi_only",
+  "model_name": null,
+  "model_status": "skipped",
+  "synthesis": "Mobius closed the cycle in yellow posture with GI at 0.75. The ledger registered 0 events over the last 24 hours, with the strongest visible signal in environ. ZEUS verification status is disputed, and the heartbeat trend is rising. Forward signal: watch institutional verification drift across GovTrack, CrossRef, and Dataverse, with secondary attention on whether the lower live GI reading converges toward the heartbeat band.",
+  "forward_signal": "Watch institutional verification drift across GovTrack, CrossRef, and Dataverse, with secondary attention on whether the lower live GI reading converges toward the heartbeat band.",
+  "zeus_status": "disputed",
+  "heartbeat_gi_trend": "rising",
+  "anomalies": [
+    {
+      "agentName": "GAIA",
+      "source": "gaia-noaa-alerts",
+      "value": 0.2,
+      "label": "NOAA active weather alerts",
+      "severity": "elevated",
+      "timestamp": "2026-12-31T03:06:28.086Z"
+    },
+    {
+      "agentName": "GAIA",
+      "source": "gaia-usgs-water",
+      "value": 0,
+      "label": "USGS water conditions",
+      "severity": "elevated",
+      "timestamp": "2026-12-31T03:06:28.086Z"
+    },
+    {
+      "agentName": "HERMES",
+      "source": "hermes-crossref",
+      "value": 0,
+      "label": "CrossRef publication velocity",
+      "severity": "elevated",
+      "timestamp": "2026-12-31T03:06:28.086Z"
+    },
+    {
+      "agentName": "THEMIS",
+      "source": "themis-govtrack",
+      "value": 0,
+      "label": "GovTrack legislation feed",
+      "severity": "elevated",
+      "timestamp": "2026-12-31T03:06:28.086Z"
+    },
+    {
+      "agentName": "DAEDALUS",
+      "source": "daedalus-cloudflare-radar",
+      "value": 0.7,
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch",
+      "timestamp": "2026-12-31T03:06:28.086Z"
+    },
+    {
+      "agentName": "ECHO",
+      "source": "echo-dataverse",
+      "value": 0,
+      "label": "Harvard Dataverse research health",
+      "severity": "elevated",
+      "timestamp": "2026-12-31T03:06:28.086Z"
+    }
+  ],
+  "quorum_attested": true
+}
