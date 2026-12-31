@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-12-31T18:04:25Z",
+  "agent": "ATLAS",
+  "cycle": "C-542",
+  "gi": 0.799,
+  "mode": "yellow",
+  "source": "kv",
+  "anomalies": [
+    {
+      "source": "gaia-noaa-alerts",
+      "label": "NOAA active weather alerts",
+      "severity": "elevated"
+    },
+    {
+      "source": "gaia-usgs-water",
+      "label": "USGS water conditions",
+      "severity": "elevated"
+    },
+    {
+      "source": "themis-govtrack",
+      "label": "GovTrack legislation feed",
+      "severity": "elevated"
+    },
+    {
+      "source": "echo-dataverse",
+      "label": "Harvard Dataverse research health",
+      "severity": "elevated"
+    }
+  ],
+  "kv_keys": {
+    "ok": true,
+    "available": true,
+    "configured": true,
+    "latencyMs": 3,
+    "error": null,
+    "backup_redis": {
+      "configured": true,
+      "mirror_enabled": true,
+      "read_fallback_enabled": true,
+      "available": true,
+      "latency_ms": 2,
+      "error": null
+    },
+    "kv_continuity_ok": true,
+    "kv_continuity_extended_ok": true,
+    "kv_diagnostic_ok": false,
+    "kv_keys_ok": true,
+    "kv_keys_all_ok": false,
+    "continuity_present": 3,
+    "continuity_required": 3,
+    "continuity_extended_present": 4,
+    "continuity_extended_required": 4,
+    "diagnostic_present": 17,
+    "diagnostic_required": 19,
+    "timestamp": "2026-12-31T18:03:17.719Z"
+  },
+  "seed_attempted": true,
+  "seed_result": "200 OK",
+  "sustain_eligible": false,
+  "classification": "STRESSED",
+  "terminal_status": "stressed",
+  "tripwire_state": "elevated",
+  "degraded_agents": 2,
+  "micro_composite": 0.841,
+  "journal_entry_id": "ATLAS-C-542-1798740265185"
+}
