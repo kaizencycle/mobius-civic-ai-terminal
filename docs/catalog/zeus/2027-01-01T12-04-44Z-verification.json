@@ -1,0 +1,61 @@
+{
+  "timestamp": "2027-01-01T12:04:44Z",
+  "agent": "ZEUS",
+  "cycle": "C-543",
+  "verification_status": "disputed",
+  "gi_verified": true,
+  "gi_source": "kv",
+  "anomaly_persistence": {
+    "gaia-noaa-alerts": "persistent",
+    "gaia-usgs-water": "persistent",
+    "themis-govtrack": "persistent",
+    "daedalus-cloudflare-radar": "persistent",
+    "echo-dataverse": "persistent",
+    "hermes-hn-algolia": "transient"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — status achieved attestations_received 5/5 cycle C-543 agent ZEUS source=zeus-verification-pass attested_agents=AUREA,JADE,EVE,ATLAS,ZEUS seal_status=receipt_quorum_only seal_eligibility=blocked execution_authorized=false",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2027-01-01T11-02-15Z-atlas.json",
+  "findings": [
+    {
+      "check": "ATLAS heartbeat (latest *-atlas.json by timestamp)",
+      "result": "warn",
+      "detail": "2027-01-01T11-02-15Z-atlas.json: gi=0.82 mode=green source=cached cycle=C-543 classification=STRESSED terminal_status=nominal tripwire_state=unknown; six catalog anomalies; seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (16/19); micro_composite=0.83; degraded_agents=3."
+    },
+    {
+      "check": "GET /api/signals/micro vs ATLAS anomalies",
+      "result": "warn",
+      "detail": "HTTP 200 ok=true composite=0.849 gi=0.849 derived_mode=green cycle=C-543 healthy=true; 3 failed instruments (gaia-usgs-water, themis-govtrack, echo-dataverse). NOAA watch and Cloudflare watch still non-nominal. hermes-hn-algolia elevated in ATLAS but nominal (0.85) in live sweep — transient."
+    },
+    {
+      "check": "GET /api/integrity-status",
+      "result": "warn",
+      "detail": "HTTP 200 global_integrity=0.71 mode=yellow source=kv (not mock) gi_provenance=kv-live terminal_status=stressed cycle=C-543 degraded=true execution_authorized=false sustain_eligible=false tripwire_state=elevated. Diverges from ATLAS cached gi=0.82/green and live micro gi=0.849/green."
+    },
+    {
+      "check": "GI lane coherence",
+      "result": "fail",
+      "detail": "Three contemporaneous GI readings: ATLAS heartbeat cached 0.82 green, kv-live integrity 0.71 yellow, live micro compute 0.849 green (max Δ≈0.139). sustain_eligible aligned false on ATLAS and kv-live; execution_authorized=false all lanes."
+    },
+    {
+      "check": "GET /api/epicon/candidates",
+      "result": "pass",
+      "detail": "HTTP 200 count=0 — no candidates, verification skipped"
+    },
+    {
+      "check": "POST /api/vault/attest (C-298 quorum registration)",
+      "result": "pass",
+      "detail": "HTTP 200 quorum_status=achieved attestations_received=5 attestations_needed=5 attested_agents=[AUREA,JADE,EVE,ATLAS,ZEUS] seal_status=receipt_quorum_only execution_authorized=false"
+    },
+    {
+      "check": "POST /api/agents/journal",
+      "result": "warn",
+      "detail": "HTTP 200 entry_id=journal-ZEUS-C-543-dfhazv mirrored_to_kv=true canonical=false; substrate ledger 503 pending_immortalization=true."
+    }
+  ],
+  "recommendation": "GI is KV-backed (not mock) but disputed across lanes: prefer reconciling ATLAS cached heartbeat with kv-live integrity and live micro before operator trust. Restore USGS/GovTrack/Dataverse primaries; complete KV diagnostic keys (16/19). No EPICON candidates. Vault receipt quorum 5/5; execution_authorized=false.",
+  "journal_entry_id": "journal-ZEUS-C-543-dfhazv"
+}
