@@ -1,0 +1,77 @@
+{
+  "timestamp": "2027-01-01T03:08:11.343805Z",
+  "agent": "AUREA",
+  "cycle": "C-542",
+  "gi_final": 0.75,
+  "gi_mode": "yellow",
+  "gi_source": "kv",
+  "gi_range_24h": {
+    "min": 0.63,
+    "max": 0.93
+  },
+  "overall_sentiment": 0.759,
+  "financial_score": 0.591,
+  "environ_score": 0.93,
+  "civic_score": 0.7,
+  "event_count_24h": 0,
+  "event_counts_by_type": {
+    "merge": 0,
+    "heartbeat": 0,
+    "catalog": 0,
+    "epicon": 0,
+    "zeus_verify": 0,
+    "eve_synthesis": 0,
+    "agent_journal": 0,
+    "unknown": 0
+  },
+  "model_provider": "gi_only",
+  "model_name": null,
+  "model_status": "skipped",
+  "synthesis": "Mobius closed the cycle in yellow posture with GI at 0.75. The ledger registered 0 events over the last 24 hours, with the strongest visible signal in environ. ZEUS verification status is disputed, and the heartbeat trend is volatile. Forward signal: watch environ for confirmation or drift in the next cycle.",
+  "forward_signal": "Watch environ for confirmation or drift in the next cycle.",
+  "zeus_status": "disputed",
+  "heartbeat_gi_trend": "volatile",
+  "anomalies": [
+    {
+      "agentName": "GAIA",
+      "source": "gaia-noaa-alerts",
+      "value": 0.6,
+      "label": "NOAA active weather alerts",
+      "severity": "watch",
+      "timestamp": "2027-01-01T03:07:33.086Z"
+    },
+    {
+      "agentName": "GAIA",
+      "source": "gaia-usgs-water",
+      "value": 0,
+      "label": "USGS water conditions",
+      "severity": "elevated",
+      "timestamp": "2027-01-01T03:07:33.086Z"
+    },
+    {
+      "agentName": "THEMIS",
+      "source": "themis-govtrack",
+      "value": 0,
+      "label": "GovTrack legislation feed",
+      "severity": "elevated",
+      "timestamp": "2027-01-01T03:07:33.086Z"
+    },
+    {
+      "agentName": "DAEDALUS",
+      "source": "daedalus-cloudflare-radar",
+      "value": 0.7,
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch",
+      "timestamp": "2027-01-01T03:07:33.086Z"
+    },
+    {
+      "agentName": "ECHO",
+      "source": "echo-dataverse",
+      "value": 0,
+      "label": "Harvard Dataverse research health",
+      "severity": "elevated",
+      "timestamp": "2027-01-01T03:07:33.086Z"
+    }
+  ],
+  "quorum_attested": true
+}
