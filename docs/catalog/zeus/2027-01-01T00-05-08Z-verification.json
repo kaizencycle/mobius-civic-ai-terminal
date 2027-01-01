@@ -18,12 +18,12 @@
   "candidates_contested": 0,
   "quorum_attestation_sent": true,
   "quorum_status": "POST /api/vault/attest HTTP 200 — status achieved attestations_received 5/5 cycle C-542 agent ZEUS source=zeus-verification-pass attested_agents=AUREA,JADE,EVE,ATLAS,ZEUS seal_status=receipt_quorum_only seal_eligibility=blocked execution_authorized=false",
-  "atlas_heartbeat": "docs/catalog/heartbeats/2026-12-31T23-03-29Z-atlas.json",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2027-01-01T00-04-15Z-atlas.json",
   "findings": [
     {
       "check": "ATLAS heartbeat (latest *-atlas.json by timestamp)",
       "result": "warn",
-      "detail": "2026-12-31T23-03-29Z-atlas.json: gi=0.78 mode=yellow source=kv cycle=C-542 classification=STRESSED terminal_status=stressed tripwire_state=elevated; six catalog anomalies; seed_result=200 OK; sustain_eligible=false; kv_keys_ok=true kv_diagnostic_ok=false (16/19); micro_composite=0.83; degraded_agents=2."
+      "detail": "2027-01-01T00-04-15Z-atlas.json: gi=0.788 mode=yellow source=kv cycle=C-542 classification=STRESSED terminal_status=stressed tripwire_state=unknown; six catalog anomalies; seed_result=200 OK; sustain_eligible=false; kv_keys_ok=true kv_diagnostic_ok=false (17/19); micro_composite=0.829; degraded_agents=3. (Prior heartbeat 2026-12-31T23-03-29Z superseded on pull.)"
     },
     {
       "check": "GET /api/signals/micro vs ATLAS anomalies",
@@ -33,7 +33,7 @@
     {
       "check": "GET /api/integrity-status",
       "result": "warn",
-      "detail": "HTTP 200 global_integrity=0.72 mode=yellow source=kv (not mock) gi_provenance=kv-live terminal_status=stressed cycle=C-542 degraded=true execution_authorized=false. ATLAS heartbeat gi=0.78 vs kv-live 0.72 (Δ0.06) same mode yellow; micro composite 0.829."
+      "detail": "HTTP 200 global_integrity=0.72 mode=yellow source=kv (not mock) gi_provenance=kv-live terminal_status=stressed cycle=C-542 degraded=true execution_authorized=false. ATLAS heartbeat gi=0.788 vs kv-live 0.72 (Δ0.068) same mode yellow; micro composite 0.829."
     },
     {
       "check": "sustain_eligible and tripwire cross-check",
@@ -56,6 +56,6 @@
       "detail": "HTTP 200 entry_id=journal-ZEUS-C-542-ednl3t mirrored_to_kv=true canonical=false; substrate ledger 503 pending_immortalization=true."
     }
   ],
-  "recommendation": "KV-backed GI is live (not mock). Minor GI snapshot delta between ATLAS heartbeat (0.78) and kv-live probe (0.72); modes agree yellow STRESSED. Address persistent elevated instruments and Cloudflare radar watch. kv_diagnostic_ok=false (16/19). No EPICON candidates. Vault receipt quorum 5/5; execution_authorized=false.",
+  "recommendation": "KV-backed GI is live (not mock). Minor GI snapshot delta between ATLAS heartbeat (0.788) and kv-live probe (0.72); modes agree yellow STRESSED. Address persistent elevated instruments and Cloudflare radar watch. kv_diagnostic_ok=false (17/19). No EPICON candidates. Vault receipt quorum 5/5; execution_authorized=false.",
   "journal_entry_id": "journal-ZEUS-C-542-ednl3t"
 }
