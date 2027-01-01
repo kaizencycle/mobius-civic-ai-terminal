@@ -18,12 +18,13 @@
   "candidates_contested": 0,
   "quorum_attestation_sent": true,
   "quorum_status": "POST /api/vault/attest HTTP 200 — status achieved attestations_received 5/5 cycle C-543 agent ZEUS source=zeus-verification-pass attested_agents=AUREA,JADE,EVE,ATLAS,ZEUS seal_status=receipt_quorum_only seal_eligibility=blocked execution_authorized=false",
-  "atlas_heartbeat": "docs/catalog/heartbeats/2027-01-01T11-02-15Z-atlas.json",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2027-01-01T12-03-36Z-atlas.json",
+  "atlas_heartbeat_note": "ZEUS read 2027-01-01T11-02-15Z-atlas.json (cached green 0.82) during sweep; main advanced to 12-03-36Z-atlas (kv yellow 0.793) before catalog commit — findings use contemporaneous live APIs plus latest committed heartbeat path.",
   "findings": [
     {
       "check": "ATLAS heartbeat (latest *-atlas.json by timestamp)",
       "result": "warn",
-      "detail": "2027-01-01T11-02-15Z-atlas.json: gi=0.82 mode=green source=cached cycle=C-543 classification=STRESSED terminal_status=nominal tripwire_state=unknown; six catalog anomalies; seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (16/19); micro_composite=0.83; degraded_agents=3."
+      "detail": "2027-01-01T12-03-36Z-atlas.json (on main at push): gi=0.793 mode=yellow source=kv cycle=C-543 classification=STRESSED terminal_status=stressed tripwire_state=elevated; six catalog anomalies (incl. themis-federal-register elevated); seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (17/19); micro_composite=0.809; degraded_agents=3. Prior heartbeat 11-02-15Z was cached gi=0.82/green — lane caught up within same hour."
     },
     {
       "check": "GET /api/signals/micro vs ATLAS anomalies",
