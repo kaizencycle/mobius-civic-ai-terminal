@@ -1,0 +1,61 @@
+{
+  "timestamp": "2027-01-02T12:02:37Z",
+  "agent": "ZEUS",
+  "cycle": "C-544",
+  "verification_status": "disputed",
+  "gi_verified": true,
+  "gi_source": "kv",
+  "anomaly_persistence": {
+    "gaia-openaq": "persistent",
+    "gaia-usgs-water": "persistent",
+    "themis-federal-register": "persistent",
+    "themis-govtrack": "persistent",
+    "daedalus-cloudflare-radar": "persistent",
+    "echo-dataverse": "persistent"
+  },
+  "candidates_reviewed": 0,
+  "candidates_confirmed": 0,
+  "candidates_contested": 0,
+  "quorum_attestation_sent": true,
+  "quorum_status": "POST /api/vault/attest HTTP 200 — status achieved attestations_received 5/5 cycle C-544 agent ZEUS source=zeus-verification-pass attested_agents=AUREA,JADE,ATLAS,ZEUS,EVE seal_status=receipt_quorum_only seal_eligibility=blocked execution_authorized=false",
+  "atlas_heartbeat": "docs/catalog/heartbeats/2027-01-02T11-03-38Z-atlas.json",
+  "findings": [
+    {
+      "check": "ATLAS heartbeat (latest *-atlas.json by timestamp)",
+      "result": "warn",
+      "detail": "2027-01-02T11-03-38Z-atlas.json: gi=0.83 mode=green source=kv cycle=C-544 classification=STRESSED terminal_status=nominal; six catalog anomalies; seed_result=200 OK; sustain_eligible=false; kv_diagnostic_ok=false (16/19); micro_composite=0.806; degraded_agents=3."
+    },
+    {
+      "check": "GET /api/signals/micro vs ATLAS anomalies",
+      "result": "warn",
+      "detail": "HTTP 200 ok=true cached=true gi=0.769 composite=0.769 instrumentCount=40. All six ATLAS-flagged sources still watch or error: gaia-openaq score=0.5 watch; gaia-usgs-water, themis-federal-register, themis-govtrack, echo-dataverse score=0 error; daedalus-cloudflare-radar score=0.7 watch. Additional live errors: gaia-nasa-eonet, hermes-hn-algolia."
+    },
+    {
+      "check": "GET /api/integrity-status",
+      "result": "warn",
+      "detail": "HTTP 200 global_integrity=0.75 mode=yellow source=kv (not mock) gi_provenance=kv-live terminal_status=stressed operational_classification=STRESSED sustain_eligible=true tripwire_state=unknown execution_authorized=false degraded=true. Diverges from ATLAS heartbeat gi=0.83/green/terminal_status=nominal and sustain_eligible=false."
+    },
+    {
+      "check": "GI lane coherence",
+      "result": "fail",
+      "detail": "Spread ~0.08 on GI (ATLAS 0.83 vs micro 0.769 vs integrity 0.75) with mode green vs yellow and terminal_status nominal vs stressed. micro_composite in ATLAS heartbeat (0.806) vs live micro composite (0.769). All lanes execution_authorized=false."
+    },
+    {
+      "check": "GET /api/epicon/candidates",
+      "result": "pass",
+      "detail": "HTTP 200 count=0 — no candidates, verification skipped"
+    },
+    {
+      "check": "POST /api/vault/attest (C-298 quorum registration)",
+      "result": "pass",
+      "detail": "HTTP 200 quorum_status=achieved attestations_received=5 attestations_needed=5 attested_agents=[AUREA,JADE,ATLAS,ZEUS,EVE] seal_status=receipt_quorum_only execution_authorized=false"
+    },
+    {
+      "check": "POST /api/agents/journal",
+      "result": "warn",
+      "detail": "HTTP 200 entry_id=journal-ZEUS-C-544-aro691 mirrored_to_kv=true canonical=false; substrate ledger 503 pending_immortalization=true."
+    }
+  ],
+  "recommendation": "GI is KV-backed (not mock) but ATLAS heartbeat and integrity-status disagree on GI/mode/terminal_status and sustain_eligible. Six ATLAS anomalies persist on live micro plus two additional primary failures. Complete KV diagnostic keys (16/19). No EPICON candidates. Vault receipt quorum 5/5; execution_authorized=false.",
+  "journal_entry_id": "journal-ZEUS-C-544-aro691"
+}
