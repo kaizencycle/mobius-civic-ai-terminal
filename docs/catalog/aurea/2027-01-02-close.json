@@ -1,0 +1,77 @@
+{
+  "timestamp": "2027-01-02T03:01:00.272Z",
+  "agent": "AUREA",
+  "cycle": "C-543",
+  "gi_final": 0.64,
+  "gi_mode": "yellow",
+  "gi_source": "kv",
+  "gi_range_24h": {
+    "min": 0.7,
+    "max": 0.9
+  },
+  "overall_sentiment": 0.726,
+  "financial_score": 0.553,
+  "environ_score": 0.898,
+  "civic_score": 0.783,
+  "event_count_24h": 0,
+  "event_counts_by_type": {
+    "merge": 0,
+    "heartbeat": 0,
+    "catalog": 0,
+    "epicon": 0,
+    "zeus_verify": 0,
+    "eve_synthesis": 0,
+    "agent_journal": 0,
+    "unknown": 0
+  },
+  "model_provider": "gi_only",
+  "model_name": null,
+  "model_status": "skipped",
+  "synthesis": "Mobius closed the cycle in yellow posture with GI at 0.64. The ledger registered 0 events over the last 24 hours, with the strongest visible signal in environ at 0.898 while the EPICON feed remained empty behind an open ledger circuit. ZEUS verification status is disputed, and the heartbeat trend is volatile across a 0.70-0.90 ATLAS range. Forward signal: Watch whether environ resilience can keep GI from slipping while financial and narrative lanes remain soft in the next cycle.",
+  "forward_signal": "Watch whether environ resilience can keep GI from slipping while financial and narrative lanes remain soft in the next cycle.",
+  "zeus_status": "disputed",
+  "heartbeat_gi_trend": "volatile",
+  "anomalies": [
+    {
+      "agentName": "GAIA",
+      "source": "gaia-noaa-alerts",
+      "value": 0.6,
+      "label": "NOAA active weather alerts",
+      "severity": "watch",
+      "timestamp": "2027-01-02T03:05:25.557Z"
+    },
+    {
+      "agentName": "GAIA",
+      "source": "gaia-usgs-water",
+      "value": 0,
+      "label": "USGS water conditions",
+      "severity": "elevated",
+      "timestamp": "2027-01-02T03:05:25.557Z"
+    },
+    {
+      "agentName": "THEMIS",
+      "source": "themis-govtrack",
+      "value": 0,
+      "label": "GovTrack legislation feed",
+      "severity": "elevated",
+      "timestamp": "2027-01-02T03:05:25.557Z"
+    },
+    {
+      "agentName": "DAEDALUS",
+      "source": "daedalus-cloudflare-radar",
+      "value": 0.7,
+      "label": "Cloudflare infrastructure status",
+      "severity": "watch",
+      "timestamp": "2027-01-02T03:05:25.557Z"
+    },
+    {
+      "agentName": "ECHO",
+      "source": "echo-dataverse",
+      "value": 0,
+      "label": "Harvard Dataverse research health",
+      "severity": "elevated",
+      "timestamp": "2027-01-02T03:05:25.557Z"
+    }
+  ],
+  "quorum_attested": true
+}
